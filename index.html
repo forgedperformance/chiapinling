@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11-Week Transformation Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf8;
+    --red: #c0392b;
+    --red-dark: #96281b;
+    --amber: #e67e22;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --gray-100: #f5f4f0;
+    --gray-200: #e8e6e0;
+    --gray-400: #9a9590;
+    --gray-600: #5a5550;
+    --gray-800: #2a2520;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  /* HERO */
+  .hero {
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid #222;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .hero-title span { color: var(--red); }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--gray-400);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #222;
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .stat-cell {
+    background: #111;
+    padding: 16px 20px;
+  }
+  .stat-label { font-size: 11px; color: var(--gray-400); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .stat-val { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 500; }
+  .stat-val.red { color: var(--red); }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+
+  /* PHILOSOPHY BANNER */
+  .philosophy {
+    padding: 32px 40px;
+    border-bottom: 1px solid #222;
+    background: #0e0e0e;
+  }
+  .philosophy blockquote {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--gray-200);
+    border-left: 3px solid var(--red);
+    padding-left: 20px;
+    font-style: italic;
+  }
+  .philosophy cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--gray-400);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* BODY ANALYSIS */
+  .section { padding: 40px; border-bottom: 1px solid #222; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+  }
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .metric-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .metric-card.warning { border-color: #e67e2240; }
+  .metric-card.good { border-color: #27ae6040; }
+  .metric-card.excellent { border-color: #2980b940; }
+  .metric-name { font-size: 11px; color: var(--gray-400); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .metric-val { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 500; margin-bottom: 4px; }
+  .metric-unit { font-size: 13px; color: var(--gray-600); }
+  .metric-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .badge-warning { background: #e67e2220; color: var(--amber); }
+  .badge-good { background: #27ae6020; color: var(--green); }
+  .badge-excellent { background: #2980b920; color: var(--blue); }
+  .badge-red { background: #c0392b20; color: var(--red); }
+
+  /* TARGETS */
+  .targets-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 12px;
+  }
+  .target-block { background: #111; border: 1px solid #222; border-radius: 8px; padding: 20px; }
+  .target-block h3 { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; color: var(--gray-400); margin-bottom: 12px; }
+  .target-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 14px; }
+  .target-item:last-child { border-bottom: none; }
+  .target-item .from { color: var(--gray-400); }
+  .target-item .arrow { color: var(--red); margin: 0 8px; }
+  .target-item .to { color: var(--green); font-weight: 500; }
+
+  /* WEEKLY NAVIGATION */
+  .week-nav {
+    padding: 24px 40px;
+    border-bottom: 1px solid #222;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #0a0a0a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .week-btn {
+    background: #111;
+    border: 1px solid #222;
+    color: var(--gray-400);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 1px;
+  }
+  .week-btn:hover { border-color: var(--red); color: var(--white); }
+  .week-btn.active { background: var(--red); border-color: var(--red); color: var(--white); }
+  .week-btn.phase-deload { border-color: #2980b930; }
+  .week-btn.phase-deload.active { background: var(--blue); border-color: var(--blue); }
+  .phase-label { font-size: 11px; color: var(--gray-600); letter-spacing: 2px; text-transform: uppercase; margin-left: 8px; }
+
+  /* WEEK CONTENT */
+  .week-panel { display: none; }
+  .week-panel.active { display: block; }
+  .week-header {
+    padding: 32px 40px 20px;
+    border-bottom: 1px solid #222;
+  }
+  .week-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+  .week-theme {
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .week-focus {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--gray-400);
+    max-width: 700px;
+    line-height: 1.7;
+  }
+  .week-macros {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .macro-pill {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .macro-pill strong { color: var(--white); font-weight: 500; }
+  .macro-pill span { color: var(--gray-400); font-size: 12px; }
+
+  /* DAYS GRID */
+  .days-grid { padding: 24px 40px; display: grid; gap: 16px; }
+  .day-card {
+    background: #0e0e0e;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .day-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    min-width: 120px;
+  }
+  .day-name.rest { color: var(--gray-600); }
+  .day-name.active-day { color: var(--white); }
+  .day-type-badge {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .type-lower { background: #c0392b18; color: #e74c3c; border: 1px solid #c0392b30; }
+  .type-upper { background: #2980b918; color: #3498db; border: 1px solid #2980b930; }
+  .type-cardio { background: #27ae6018; color: #2ecc71; border: 1px solid #27ae6030; }
+  .type-rest { background: #1a1a1a; color: var(--gray-600); border: 1px solid #222; }
+  .type-recovery { background: #e67e2218; color: #f39c12; border: 1px solid #e67e2230; }
+  .day-body { padding: 16px 20px; }
+  .day-desc { font-size: 14px; color: var(--gray-400); margin-bottom: 12px; line-height: 1.6; }
+
+  /* EXERCISE TABLE */
+  .ex-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ex-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    padding: 6px 10px;
+    border-bottom: 1px solid #1e1e1e;
+    font-weight: 400;
+  }
+  .ex-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #161616;
+    vertical-align: top;
+  }
+  .ex-table tr:last-child td { border-bottom: none; }
+  .ex-name { color: var(--white); font-weight: 500; }
+  .ex-note { color: var(--gray-600); font-size: 12px; margin-top: 2px; }
+  .ex-sets { font-family: 'DM Mono', monospace; color: var(--amber); font-size: 12px; }
+  .ex-load { font-family: 'DM Mono', monospace; color: var(--gray-400); font-size: 12px; }
+  .ex-rest { color: var(--gray-600); font-size: 12px; }
+  .superset-marker { display: inline-block; width: 16px; height: 16px; background: var(--red); border-radius: 3px; font-size: 9px; text-align: center; line-height: 16px; margin-right: 4px; color: white; font-weight: 600; }
+
+  /* CARDIO BLOCK */
+  .cardio-block {
+    background: #0d1a0f;
+    border: 1px solid #27ae6025;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .cardio-block h4 { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 2px; color: #2ecc71; margin-bottom: 8px; }
+  .cardio-item { font-size: 13px; color: var(--gray-400); padding: 4px 0; display: flex; gap: 8px; }
+  .cardio-item::before { content: '▸'; color: var(--green); flex-shrink: 0; }
+
+  /* REST DAY CONTENT */
+  .rest-content { padding: 16px 20px; }
+  .rest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rest-item { background: #0e0e0e; border: 1px solid #1a1a1a; border-radius: 6px; padding: 12px 14px; }
+  .rest-item h4 { font-size: 12px; color: var(--gray-600); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .rest-item p { font-size: 13px; color: var(--gray-400); line-height: 1.6; }
+
+  /* NUTRITION SECTION */
+  .nutrition-section {
+    margin: 24px 40px;
+    background: #0e0e0e;
+    border: 1px solid #1e1e1e;
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .nutrition-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px; color: var(--amber); margin-bottom: 16px; }
+  .nutrition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .nutr-cell { background: #111; border-radius: 6px; padding: 12px 14px; }
+  .nutr-label { font-size: 11px; color: var(--gray-600); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .nutr-val { font-family: 'DM Mono', monospace; font-size: 18px; color: var(--white); }
+  .nutr-sub { font-size: 11px; color: var(--gray-600); margin-top: 2px; }
+  .nutr-strategy { margin-top: 16px; font-size: 13px; color: var(--gray-400); line-height: 1.8; }
+  .nutr-strategy strong { color: var(--white); font-weight: 500; }
+
+  /* PHASE OVERVIEW */
+  .phase-overview {
+    padding: 40px;
+    border-bottom: 1px solid #222;
+  }
+  .phases-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #222; border-radius: 8px; overflow: hidden; margin-top: 20px; }
+  .phase-block { background: #0e0e0e; padding: 20px; }
+  .phase-block-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; margin-bottom: 6px; }
+  .phase-block.p1 .phase-block-title { color: var(--amber); }
+  .phase-block.p2 .phase-block-title { color: var(--red); }
+  .phase-block.p3 .phase-block-title { color: var(--blue); }
+  .phase-block p { font-size: 13px; color: var(--gray-400); line-height: 1.6; }
+  .phase-block .weeks-tag { font-size: 11px; color: var(--gray-600); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+  /* FOOTER / COACH NOTE */
+  .coach-note {
+    padding: 40px;
+    background: #0e0e0e;
+    border-top: 1px solid #222;
+  }
+  .coach-note h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 3px; color: var(--red); margin-bottom: 16px; }
+  .coach-note p { font-size: 14px; color: var(--gray-400); line-height: 1.8; max-width: 800px; margin-bottom: 12px; }
+  .coach-note p strong { color: var(--white); font-weight: 500; }
+
+  .divider { height: 1px; background: #1a1a1a; margin: 8px 0; }
+
+  @media print {
+    .week-nav { position: relative; }
+    .week-panel { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <p class="hero-sub">Operation Recomposition · 11-Week Program</p>
+    <h1 class="hero-title">FORGE<br>THE<br><span>MACHINE</span></h1>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-cell">
+      <div class="stat-label">Current Weight</div>
+      <div class="stat-val amber">81.6 kg</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Body Fat</div>
+      <div class="stat-val red">22.4%</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Muscle Mass</div>
+      <div class="stat-val">36.1 kg</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Target BF</div>
+      <div class="stat-val green">12%</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Fat to Lose</div>
+      <div class="stat-val red">~10 kg</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Phase Angle</div>
+      <div class="stat-val" style="color:var(--blue)">7.4°</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy">
+  <blockquote>
+    "Physical training is not a hobby. It is preparation. You suffer in training so you don't suffer later when the cost is something you can't pay back. Every set, every mile, every calorie counted — it's a contract you sign with your future self."
+    <cite>— Coach ethos: Mark Twight × Gregory Joujon-Roche</cite>
+  </blockquote>
+</div>
+
+<!-- BODY ANALYSIS -->
+<div class="section">
+  <div class="section-title">CURRENT BODY ANALYSIS · MAY 15, 2026</div>
+  <div class="analysis-grid">
+    <div class="metric-card warning">
+      <div class="metric-name">Body Fat Mass</div>
+      <div class="metric-val" style="color:var(--amber)">22.4%</div>
+      <div class="metric-unit">18.3 kg of fat</div>
+      <div class="metric-badge badge-warning">Average — needs reduction</div>
+    </div>
+    <div class="metric-card good">
+      <div class="metric-name">Skeletal Muscle Mass</div>
+      <div class="metric-val" style="color:var(--green)">44.1%</div>
+      <div class="metric-unit">36.1 kg — solid base</div>
+      <div class="metric-badge badge-good">Average — protect &amp; grow</div>
+    </div>
+    <div class="metric-card excellent">
+      <div class="metric-name">Phase Angle</div>
+      <div class="metric-val" style="color:var(--blue)">7.4°</div>
+      <div class="metric-unit">Cell health indicator</div>
+      <div class="metric-badge badge-excellent">Excellent — great recovery</div>
+    </div>
+    <div class="metric-card warning">
+      <div class="metric-name">BMI</div>
+      <div class="metric-val" style="color:var(--amber)">27.2</div>
+      <div class="metric-unit">Overweight category</div>
+      <div class="metric-badge badge-warning">High — reduce with fat loss</div>
+    </div>
+    <div class="metric-card good">
+      <div class="metric-name">Total Body Water</div>
+      <div class="metric-val" style="color:var(--green)">56.7%</div>
+      <div class="metric-unit">46.3 kg — well hydrated</div>
+      <div class="metric-badge badge-good">Normal</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">BMR</div>
+      <div class="metric-val" style="color:var(--white)">1,733</div>
+      <div class="metric-unit">kcal/day at rest</div>
+      <div class="metric-badge badge-warning">Fair — will improve</div>
+    </div>
+  </div>
+
+  <div class="targets-row">
+    <div class="target-block">
+      <h3>TRANSFORMATION TARGETS</h3>
+      <div class="target-item"><span>Weight</span><span class="from">81.6 kg</span><span class="arrow">→</span><span class="to">~71–73.5 kg</span></div>
+      <div class="target-item"><span>Body Fat %</span><span class="from">22.4%</span><span class="arrow">→</span><span class="to">12%</span></div>
+      <div class="target-item"><span>Fat Mass</span><span class="from">18.3 kg</span><span class="arrow">→</span><span class="to">~8.6–9 kg</span></div>
+      <div class="target-item"><span>Muscle Mass</span><span class="from">36.1 kg</span><span class="arrow">→</span><span class="to">≥36.7–37.6 kg</span></div>
+      <div class="target-item"><span>BMI</span><span class="from">27.2</span><span class="arrow">→</span><span class="to">~22–23</span></div>
+    </div>
+    <div class="target-block">
+      <h3>STRENGTH BASELINE (from log)</h3>
+      <div class="target-item"><span>Back Squat</span><span class="from">120 kg</span><span class="arrow">→</span><span class="to">Maintain/+5%</span></div>
+      <div class="target-item"><span>Bench Press</span><span class="from">100 kg</span><span class="arrow">→</span><span class="to">Maintain/+5%</span></div>
+      <div class="target-item"><span>Deadlift</span><span class="from">140 kg</span><span class="arrow">→</span><span class="to">Maintain/+5%</span></div>
+      <div class="target-item"><span>Fat Loss Rate</span><span></span><span class="arrow"></span><span class="to">~0.9 kg/week</span></div>
+      <div class="target-item"><span>Weekly Deficit</span><span></span><span class="arrow"></span><span class="to">500–700 kcal/day</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE OVERVIEW -->
+<div class="phase-overview">
+  <div class="section-title">PROGRAM STRUCTURE · 3 PHASES</div>
+  <div class="phases-row">
+    <div class="phase-block p1">
+      <div class="weeks-tag">Weeks 1–4</div>
+      <div class="phase-block-title">PHASE 1: METABOLIC SHOCK</div>
+      <p>Establish the deficit. Increase work capacity. High-volume upper/lower with aggressive HIIT and moderate steady-state. Your body learns to burn. Refeed on Sunday. Trust the process when it feels brutal.</p>
+    </div>
+    <div class="phase-block p2">
+      <div class="weeks-tag">Weeks 5–8</div>
+      <div class="phase-block-title">PHASE 2: INTENSIFICATION</div>
+      <p>Cardio volume escalates. Strength work shifts toward heavier, lower-rep clusters to preserve muscle during deeper deficit. Introduce sprint intervals and extended MetCon finishers. No mercy.</p>
+    </div>
+    <div class="phase-block p3">
+      <div class="weeks-tag">Weeks 9–11</div>
+      <div class="phase-block-title">PHASE 3: PEAK &amp; REVEAL</div>
+      <p>Controlled deload then final push. Carb cycling tightens. Strength work maintained. Cardio frequency peaks. Week 11 is the finishing sprint — hold the line. The machine emerges.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK NAV -->
+<div class="week-nav">
+  <span class="phase-label">Phase 1</span>
+  <button class="week-btn active" onclick="showWeek(1)">W01</button>
+  <button class="week-btn" onclick="showWeek(2)">W02</button>
+  <button class="week-btn" onclick="showWeek(3)">W03</button>
+  <button class="week-btn" onclick="showWeek(4)">W04</button>
+  <span class="phase-label">Phase 2</span>
+  <button class="week-btn" onclick="showWeek(5)">W05</button>
+  <button class="week-btn" onclick="showWeek(6)">W06</button>
+  <button class="week-btn" onclick="showWeek(7)">W07</button>
+  <button class="week-btn" onclick="showWeek(8)">W08</button>
+  <span class="phase-label">Phase 3</span>
+  <button class="week-btn phase-deload" onclick="showWeek(9)">W09</button>
+  <button class="week-btn" onclick="showWeek(10)">W10</button>
+  <button class="week-btn" onclick="showWeek(11)">W11</button>
+</div>
+
+<!-- ==================== WEEK 1 ==================== -->
+<div class="week-panel active" id="week-1">
+  <div class="week-header">
+    <div class="week-title">WEEK 01</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">18 May – 24 May 2026</div>
+    <div class="week-theme">Establish the Baseline · Metabolic Ignition</div>
+    <div class="week-focus">You are not easing in. You are establishing a new standard. The body must understand that a change has occurred. Lift your existing loads from the program. Cardio is non-negotiable. Track every calorie.</div>
+    <div class="week-macros">
+      <div class="macro-pill"><strong>~2,050</strong> <span>kcal/day (300 deficit)</span></div>
+      <div class="macro-pill"><strong>175g</strong> <span>protein</span></div>
+      <div class="macro-pill"><strong>180g</strong> <span>carbs</span></div>
+      <div class="macro-pill"><strong>55g</strong> <span>fat</span></div>
+      <div class="macro-pill"><strong>Refeed:</strong> <span>Sunday +300 kcal carbs</span></div>
+    </div>
+  </div>
+
+  <div class="days-grid">
+    <!-- MONDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">18 May</span></div>
+        <div class="day-type-badge type-recovery">Recovery Run</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Low-impact recovery. This is not a day off — it's active restoration. Keep heart rate at 120–135 bpm. No ego, no pace competition.</div>
+        <div class="cardio-block">
+          <h4>MORNING MOVEMENT</h4>
+          <div class="cardio-item">5-min dynamic warm-up: leg swings, hip circles, arm crosses</div>
+          <div class="cardio-item">30-min easy jog or brisk walk — Zone 2 (conversational pace, 120–135 bpm)</div>
+          <div class="cardio-item">Alternative: 30-min swim, cycling, or elliptical at same HR</div>
+          <div class="cardio-item">5-min cool-down walk + 10-min full body stretch</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUESDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">19 May</span></div>
+        <div class="day-type-badge type-lower">Lower Body #1</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Primary lower session. Match Week 1 loads from your program. Prioritize form — you're building the blueprint here.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Back Squat</div><div class="ex-note">3 warm-up sets | 15° toe flare, knees out</div></td><td class="ex-sets">4 × 4</td><td class="ex-load">90 kg</td><td class="ex-rest">3–4 min</td></tr>
+          <tr><td><div class="ex-name">Eccentric-Accentuated Stiff-Leg Deadlift</div><div class="ex-note">4-sec lowering phase, hips high</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">80 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Dumbbell Walking Lunge</div><div class="ex-note">15 steps per leg</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate DB</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Seated Leg Curl</div><div class="ex-note">Superset with A2 — squeeze hamstrings</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">40 kg</td><td class="ex-rest">0 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Pull-Through</div><div class="ex-note">Squeeze glutes at lockout</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">30 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Leg Extensions</div><div class="ex-note">First 6 reps: 3-sec lowering, then continuous</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">47.5 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Cable Crunch</div><div class="ex-note">Round back, flex spine</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">35 kg</td><td class="ex-rest">1–2 min</td></tr>
+        </table>
+        <div class="cardio-block">
+          <h4>POST-WEIGHTS CARDIO</h4>
+          <div class="cardio-item">20-min steady-state treadmill at 65% max HR (incline 2–3%)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEDNESDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">20 May</span></div>
+        <div class="day-type-badge type-upper">Upper Body #1</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Push-pull upper session. Use your program Week 1 loads. Control every eccentric. No bouncing, no ego.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Barbell Bench Press</div><div class="ex-note">3 warm-ups | elbows 45°, packed shoulders</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">70 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Lat Pulldown</div><div class="ex-note">Pull elbows down and in</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Arnold Press</div><div class="ex-note">Squeeze glutes to stabilize torso</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">16 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Seated DB Row</div><div class="ex-note">Squeeze shoulder blades at top</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">24 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Pause Dumbbell Incline Press</div><div class="ex-note">3-sec pause at chest</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">22 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Myo-Reps Floor Skull Crusher</div><div class="ex-note">8 reps, 5 sec, 2 reps, 5 sec, 2 reps</div></td><td class="ex-sets">3 × myo</td><td class="ex-load">26 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">AB Crunches / Cable Crunch</div><div class="ex-note">Mind-muscle connection</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-load">BW/35 kg</td><td class="ex-rest">1 min</td></tr>
+        </table>
+        <div class="cardio-block">
+          <h4>HIIT FINISHER (post-weights)</h4>
+          <div class="cardio-item">5 rounds: 30 sec battle rope / box jumps / burpees → 30 sec rest</div>
+          <div class="cardio-item">Total: ~10 min. Heart rate should hit 85–90% max.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THURSDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">21 May</span></div>
+        <div class="day-type-badge type-lower">Lower Body #2</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Deadlift-led lower session. Heavier than Tuesday, fewer sets. The deadlift is the cornerstone — respect it.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Deadlift</div><div class="ex-note">3 warm-ups | brace lats, chest tall, pull slack first</div></td><td class="ex-sets">2 × 5</td><td class="ex-load">112 kg</td><td class="ex-rest">3–5 min</td></tr>
+          <tr><td><div class="ex-name">Back Squat</div><div class="ex-note">Secondary — same cues as Tuesday</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">80 kg</td><td class="ex-rest">3–4 min</td></tr>
+          <tr><td><div class="ex-name">Barbell Hip Thrust</div><div class="ex-note">Squeeze glutes at top</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Unilateral Eccentric Leg Extension</div><div class="ex-note">Bilateral concentric, unilateral eccentric, 12/leg</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">50 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Constant-Tension Lying Leg Curl</div><div class="ex-note">No lockout at top, keep tension</div></td><td class="ex-sets">3 × 20</td><td class="ex-load">32.5 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Lower Body Weak Point (Calf Raises / Hip Abduction)</div><div class="ex-note">Focus on the gap</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+        </table>
+        <div class="cardio-block">
+          <h4>POST-WEIGHTS CARDIO</h4>
+          <div class="cardio-item">25-min incline treadmill walk: 5–6 km/h at 8–10% incline</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRIDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">22 May</span></div>
+        <div class="day-type-badge type-rest">Full Rest</div>
+      </div>
+      <div class="rest-content">
+        <div class="rest-grid">
+          <div class="rest-item"><h4>Recovery Protocol</h4><p>Complete rest. No training. Foam roll if sore. 8–9 hrs sleep tonight is mandatory — GH peaks during deep sleep.</p></div>
+          <div class="rest-item"><h4>Nutrition</h4><p>Maintain your deficit. Do not compensate. Prioritize whole foods, lean protein, greens. Limit sodium to reduce water retention heading into Saturday.</p></div>
+          <div class="rest-item"><h4>Hydration</h4><p>3+ liters of water. Add electrolytes (sodium, potassium, magnesium) — deficit dieting depletes these.</p></div>
+          <div class="rest-item"><h4>Mindset</h4><p>"Champions rest on purpose, not out of laziness." — use this day to prep meals for the weekend.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SATURDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">23 May</span></div>
+        <div class="day-type-badge type-upper">Upper Body #2</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Pull-focused upper. Wide-grip pull-ups anchor this session. Volume is high — push your density. Maximum fat-burning stimulus.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Wide-Grip Pull-Up</div><div class="ex-note">Pull chest to bar</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Barbell Incline Press</div><div class="ex-note">Elbows slightly flared</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Pendlay Row / Bent-Over Barbell Row</div><div class="ex-note">10 Pendlay + 10 bent-over in one set</div></td><td class="ex-sets">3 × 10/10</td><td class="ex-load">25 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Flye 21s</div><div class="ex-note">7 top half / 7 bottom half / 7 full ROM</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">13 kg/side</td><td class="ex-rest">0 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Face Pull</div><div class="ex-note">Squeeze shoulder blades together</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">20 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Machine Lateral Raise (Dropset)</div><div class="ex-note">12 reps, drop weight, 12 more</div></td><td class="ex-sets">3 × 12/12</td><td class="ex-load">7 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Supinated Dumbbell Curl</div><div class="ex-note">Supinate hard against the weight</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">9 kg DBs</td><td class="ex-rest">1–2 min</td></tr>
+        </table>
+        <div class="cardio-block">
+          <h4>HIIT FINISHER</h4>
+          <div class="cardio-item">6 rounds: 20 sec all-out sprint on stationary bike → 40 sec rest</div>
+          <div class="cardio-item">Immediately followed by 5-min cool-down walk</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUNDAY -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">24 May</span></div>
+        <div class="day-type-badge type-cardio">Steady State + Refeed</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Long steady-state cardio. LISS at zone 2 burns fat without stressing the CNS. Then a strategic carb refeed to replenish glycogen, boost leptin, and keep you sane.</div>
+        <div class="cardio-block">
+          <h4>CARDIO</h4>
+          <div class="cardio-item">45–60 min: outdoor walk/jog, cycling, or elliptical at Zone 2 (120–135 bpm)</div>
+          <div class="cardio-item">Fasted morning cardio preferred — black coffee 30 min prior</div>
+          <div class="cardio-item">10-min mobility work: hip flexors, thoracic spine, hamstrings</div>
+        </div>
+        <div class="cardio-block" style="background:#1a1200; border-color:#e67e2225; margin-top:12px;">
+          <h4 style="color:var(--amber)">REFEED PROTOCOL</h4>
+          <div class="cardio-item">Increase carbs by +300–400 kcal (75–100g extra carbs). Keep fat low.</div>
+          <div class="cardio-item">Sources: white rice, oats, sweet potato, fruit, rice cakes</div>
+          <div class="cardio-item">Protein stays the same. Total ~2,400–2,450 kcal today.</div>
+          <div class="cardio-item">This is a tool, not a cheat day. Stick to clean sources.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nutrition-section">
+    <div class="nutrition-title">WEEK 1 NUTRITION FRAMEWORK</div>
+    <div class="nutrition-grid">
+      <div class="nutr-cell"><div class="nutr-label">Calories (training days)</div><div class="nutr-val">2,050</div><div class="nutr-sub">~500 deficit</div></div>
+      <div class="nutr-cell"><div class="nutr-label">Protein</div><div class="nutr-val">175g</div><div class="nutr-sub">~2.2g/kg bodyweight</div></div>
+      <div class="nutr-cell"><div class="nutr-label">Carbohydrates</div><div class="nutr-val">180g</div><div class="nutr-sub">Prioritize peri-workout</div></div>
+      <div class="nutr-cell"><div class="nutr-label">Fat</div><div class="nutr-val">55g</div><div class="nutr-sub">Healthy fats only</div></div>
+      <div class="nutr-cell"><div class="nutr-label">Water</div><div class="nutr-val">3–4L</div><div class="nutr-sub">Daily minimum</div></div>
+      <div class="nutr-cell"><div class="nutr-label">Refeed (Sunday)</div><div class="nutr-val">+300</div><div class="nutr-sub">kcal from carbs only</div></div>
+    </div>
+    <div class="nutr-strategy">
+      <strong>Pre-workout (60 min before lifting):</strong> 30–40g fast carbs + 30g protein. Example: banana + protein shake.<br>
+      <strong>Post-workout:</strong> 40–50g carbs + 40g protein within 45 min. Example: rice + chicken or shake + oats.<br>
+      <strong>Meal timing:</strong> 4 meals per day. Largest carb meal at breakfast and post-workout. Cut carbs at dinner on non-training days.<br>
+      <strong>Supplements:</strong> Creatine monohydrate 5g/day, omega-3 2–3g/day, vitamin D3 4000 IU, magnesium glycinate 400mg before sleep.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WEEK 2 ==================== -->
+<div class="week-panel" id="week-2">
+  <div class="week-header">
+    <div class="week-title">WEEK 02</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">25 May – 31 May 2026</div>
+    <div class="week-theme">Ramp Up · Increase Deficit · Add Cardio Volume</div>
+    <div class="week-focus">The body is now adapted to the new stimulus. Time to add pressure. Deficit deepens by 100 kcal. Cardio adds 5–10 min per session. Strength loads progress from your W2 program logs. The discomfort is the point.</div>
+    <div class="week-macros">
+      <div class="macro-pill"><strong>~1,950</strong> <span>kcal/day (400 deficit)</span></div>
+      <div class="macro-pill"><strong>175g</strong> <span>protein</span></div>
+      <div class="macro-pill"><strong>160g</strong> <span>carbs</span></div>
+      <div class="macro-pill"><strong>52g</strong> <span>fat</span></div>
+      <div class="macro-pill"><strong>Refeed:</strong> <span>Sunday +400 kcal carbs</span></div>
+    </div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">25 May</span></div><div class="day-type-badge type-recovery">Recovery + Mobility</div></div>
+      <div class="day-body">
+        <div class="day-desc">35-min Zone 2 walk or light jog. Add 15 min of dedicated mobility work — thoracic rotation, hip flexor stretching, pigeon pose sequence.</div>
+        <div class="cardio-block"><h4>PROTOCOL</h4>
+          <div class="cardio-item">35-min Zone 2 walk/jog (120–135 bpm)</div>
+          <div class="cardio-item">15-min mobility: thoracic opener, couch stretch, banded hip distraction</div>
+        </div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">26 May</span></div><div class="day-type-badge type-lower">Lower Body #1</div></div>
+      <div class="day-body">
+        <div class="day-desc">Week 2 program loads. Squat progresses to 5 reps at 100 kg. Hip Thrust replaces one isolation exercise today.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Back Squat</div><div class="ex-note">3 warm-ups</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">92.5 kg</td><td class="ex-rest">3–4 min</td></tr>
+          <tr><td><div class="ex-name">Eccentric Stiff-Leg Deadlift</div><div class="ex-note">4-sec lowering, 10 reps</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">82.5 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Dumbbell Walking Lunge</div><div class="ex-note">15 steps/leg</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">16 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Seated Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">40 kg</td><td class="ex-rest">0 min</td></tr>
+          <tr><td><div class="ex-name">Leg Extensions</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">45 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">60 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Cable Crunch</div></td><td class="ex-sets">4 × 30</td><td class="ex-load">30 kg</td><td class="ex-rest">1 min</td></tr>
+        </table>
+        <div class="cardio-block"><h4>POST-WEIGHTS CARDIO</h4><div class="cardio-item">25-min incline treadmill (3% incline, 6 km/h)</div></div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">27 May</span></div><div class="day-type-badge type-upper">Upper Body #1</div></div>
+      <div class="day-body">
+        <div class="day-desc">Pull-ups replace lat pulldown on primary. Overhead press increases volume. Add one round to HIIT finisher.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 7</td><td class="ex-load">72 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Pull-Ups</div><div class="ex-note">Full ROM, no kipping</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Barbell Overhead Press</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">18 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">DB Rear Flye</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">9 kg DBs</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Pause Dumbbell Incline Press</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">22 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Myo-Reps Skull Crusher</div></td><td class="ex-sets">3 × myo</td><td class="ex-load">26 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">AB Crunches / Hanging Leg Raise</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr>
+        </table>
+        <div class="cardio-block"><h4>HIIT FINISHER</h4>
+          <div class="cardio-item">6 rounds: 30 sec battle rope / box jump / burpee → 30 sec rest</div>
+        </div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">28 May</span></div><div class="day-type-badge type-lower">Lower Body #2</div></div>
+      <div class="day-body">
+        <div class="day-desc">Deadlift increases to 3 sets this week. Squat secondary at 90 kg for 8 reps.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Deadlift</div><div class="ex-note">3 warm-ups | full reset each rep</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">105 kg</td><td class="ex-rest">3–5 min</td></tr>
+          <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">80 kg</td><td class="ex-rest">3–4 min</td></tr>
+          <tr><td><div class="ex-name">Barbell Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">60 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Leg Extension / Leg Curl Superset</div></td><td class="ex-sets">3 × 12–20</td><td class="ex-load">Var</td><td class="ex-rest">1 min</td></tr>
+          <tr><td><div class="ex-name">Lower Body Weak Point</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+        </table>
+        <div class="cardio-block"><h4>POST-WEIGHTS CARDIO</h4><div class="cardio-item">30-min incline treadmill walk at 8% incline, 5.5 km/h</div></div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">29 May</span></div><div class="day-type-badge type-rest">Full Rest</div></div>
+      <div class="rest-content">
+        <div class="rest-grid">
+          <div class="rest-item"><h4>Sleep</h4><p>8–9 hours. Non-negotiable. Recovery happens here. Blue light off 1 hr before bed. Blackout curtains if possible.</p></div>
+          <div class="rest-item"><h4>Nutrition</h4><p>Stick to your macros. No "treat meals" — the weekly refeed is your planned indulgence. Check your weekly weigh-in progress.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">30 May</span></div><div class="day-type-badge type-upper">Upper Body #2</div></div>
+      <div class="day-body">
+        <div class="day-desc">Pull-up volume increases to 4 sets. Incline press loads up to 65 kg. Cable flye 21s and face pull superset maintained.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Wide-Grip Pull-Up</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Push-Ups (BW circuit)</div><div class="ex-note">Pendlay Row sub this week</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">BW</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Flye 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">13 kg/side</td><td class="ex-rest">0 min</td></tr>
+          <tr><td><div class="ex-name"><span class="superset-marker">A</span>Face Pull</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">20 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Machine Lateral Raise Dropset</div></td><td class="ex-sets">3 × 12/12</td><td class="ex-load">9 kg</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Supinated DB Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">9 kg DBs</td><td class="ex-rest">1–2 min</td></tr>
+          <tr><td><div class="ex-name">Cable Crunches</div></td><td class="ex-sets">3 × 15–20</td><td class="ex-load">35 kg</td><td class="ex-rest">1 min</td></tr>
+        </table>
+        <div class="cardio-block"><h4>HIIT FINISHER</h4><div class="cardio-item">7 rounds: 20 sec all-out sprint bike → 40 sec rest</div></div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">31 May</span></div><div class="day-type-badge type-cardio">LISS + Refeed</div></div>
+      <div class="day-body">
+        <div class="day-desc">50-min Zone 2 cardio. Refeed calories bump up slightly this week to accommodate the larger deficit.</div>
+        <div class="cardio-block"><h4>CARDIO</h4>
+          <div class="cardio-item">50-min fasted Zone 2 walk/cycle/jog (120–135 bpm)</div>
+          <div class="cardio-item">10 min post-workout stretch: focus on hip flexors and quads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEKS 3–11: Condensed but complete day-by-day format -->
+<!-- ==================== WEEK 3 ==================== -->
+<div class="week-panel" id="week-3">
+  <div class="week-header">
+    <div class="week-title">WEEK 03</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">1 Jun – 7 Jun 2026</div>
+    <div class="week-theme">Volume Peak · Phase 1 Climax</div>
+    <div class="week-focus">Highest volume week of Phase 1. Your body is now adjusted to the deficit. Squat volume increases. Deadlift adds another set. HIIT rounds hit 8. You will want to quit — that is exactly where the change happens.</div>
+    <div class="week-macros">
+      <div class="macro-pill"><strong>~1,900</strong> <span>kcal/day (500 deficit)</span></div>
+      <div class="macro-pill"><strong>180g</strong> <span>protein</span></div>
+      <div class="macro-pill"><strong>150g</strong> <span>carbs</span></div>
+      <div class="macro-pill"><strong>50g</strong> <span>fat</span></div>
+    </div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">1 Jun</span></div><div class="day-type-badge type-recovery">Recovery</div></div><div class="day-body"><div class="cardio-block"><h4>PROTOCOL</h4><div class="cardio-item">35-min Zone 2 + 20-min yoga or mobility session</div><div class="cardio-item">Focus: thoracic mobility, hip openers, ankle dorsiflexion</div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">2 Jun</span></div><div class="day-type-badge type-lower">Lower #1 · W3 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">90 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Eccentric Stiff-Leg Deadlift</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">80 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div><div class="ex-note">Replaces lunge this week</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">90 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Seated Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">40 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Pull-Through</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Leg Extensions</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">45 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Crunch</div></td><td class="ex-sets">4 × 30</td><td class="ex-load">30 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">25-min incline walk (10% incline, 5.5 km/h)</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">3 Jun</span></div><div class="day-type-badge type-upper">Upper #1 · W3 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">75 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Lat Pulldown</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">50 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">6-Way DB (shoulder complex)</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Light DB</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Seated T-Bar Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Fly</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">12.5 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Myo-Reps Skull Crusher</div></td><td class="ex-sets">3 × myo</td><td class="ex-load">Moderate</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">AB Crunch (cable or BW)</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">35 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>HIIT FINISHER</h4><div class="cardio-item">8 rounds: 30 sec high-intensity (burpees/bike/rower) → 30 sec rest</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">4 Jun</span></div><div class="day-type-badge type-lower">Lower #2 · W3 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div><div class="ex-note">4 sets this week</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">112 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">80 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">65 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Unilateral Eccentric Leg Extension</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Constant-Tension Leg Curl</div></td><td class="ex-sets">3 × 20</td><td class="ex-load">Moderate</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Lower Body Weak Point</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">30-min fasted-style incline walk OR outdoor hill walk</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">5 Jun</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>This Week's Milestone</h4><p>Weigh in Friday morning. You should be 0.9–1.8 kg lighter than Week 1. If not — audit your diet app honestly. No exceptions.</p></div><div class="rest-item"><h4>Soft Tissue Work</h4><p>30-min foam rolling: quads, IT band, thoracic spine, lats. This is training too — skip it and get injured.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">6 Jun</span></div><div class="day-type-badge type-upper">Upper #2 · W3 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up</div></td><td class="ex-sets">5 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">DB Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">22 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pendlay Row / Bent-Over Row</div></td><td class="ex-sets">3 × 10/10</td><td class="ex-load">50 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Flye 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">10 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Face Pull</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">15 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">6-Way DB (shoulder)</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">Light</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Supinated DB Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">8 kg DBs</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">AB Crunches</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>HIIT FINISHER</h4><div class="cardio-item">8 rounds: 20 sec sprint bike → 40 sec rest. Then 10-min cool-down walk.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">7 Jun</span></div><div class="day-type-badge type-cardio">LISS + Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">55-min Zone 2 (outdoor preferred: park, trail, beach)</div><div class="cardio-item">Refeed: +400 kcal carbs. Total ~2,300 kcal today.</div></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== WEEK 4 ==================== -->
+<div class="week-panel" id="week-4">
+  <div class="week-header">
+    <div class="week-title">WEEK 04</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">8 Jun – 14 Jun 2026</div>
+    <div class="week-theme">Deload Strength · Metabolic Reset · End of Phase 1</div>
+    <div class="week-focus">Strategic deload on strength volume. Sets decrease but intensity stays. The body recovers and rebuilds. Cardio maintains. This is not a vacation — it's a calculated reset before Phase 2 escalates. Don't eat extra just because you feel less sore.</div>
+    <div class="week-macros">
+      <div class="macro-pill"><strong>~1,950</strong> <span>kcal/day (slight recovery bump)</span></div>
+      <div class="macro-pill"><strong>175g</strong> <span>protein</span></div>
+      <div class="macro-pill"><strong>165g</strong> <span>carbs</span></div>
+      <div class="macro-pill"><strong>52g</strong> <span>fat</span></div>
+    </div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">8 Jun</span></div><div class="day-type-badge type-recovery">Active Recovery</div></div><div class="day-body"><div class="cardio-block"><h4>PROTOCOL</h4><div class="cardio-item">30-min easy walk. Full-body mobility and stretching session.</div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">9 Jun</span></div><div class="day-type-badge type-lower">Lower #1 · W4 Deload</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div><div class="ex-note">Deload — reduce sets to 3</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">90 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Deficit Deadlift</div><div class="ex-note">2" deficit — excellent for posterior chain</div></td><td class="ex-sets">2 × 6</td><td class="ex-load">98 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div><div class="ex-note">Low foot positioning</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">90 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Seated Leg Curl</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">40 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Pull-Through</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Leg Extensions</div></td><td class="ex-sets">2 × 20</td><td class="ex-load">40 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Hanging Leg Raise</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">20-min steady-state. Easier today — respect the deload.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">10 Jun</span></div><div class="day-type-badge type-upper">Upper #1 · W4 Deload</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">70 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Lat Pulldown</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">50 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Arnold Press</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">16 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Eccentric Cable Row</div><div class="ex-note">2-sec lowering</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">40 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flyes</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">12.5 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Triceps Kickback</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">20 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Cable Crunch</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">35 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>HIIT (reduced)</h4><div class="cardio-item">5 rounds: 30 sec work → 30 sec rest. Deload HIIT — still show up.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">11 Jun</span></div><div class="day-type-badge type-lower">Lower #2 · W4 Deload</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">2 × 5</td><td class="ex-load">115 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">90 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust (elevated back foot)</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">50 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Leg Extension</div></td><td class="ex-sets">3 × 20</td><td class="ex-load">40 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Leg Curl</div></td><td class="ex-sets">2 × 20</td><td class="ex-load">40 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Machine Hip Abduction</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">30 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Ab Crunches</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">35 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">25-min incline treadmill</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">12 Jun</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>Phase 1 Complete</h4><p>You should be 1.8–3.6 kg lighter than Day 1. Body fat should be heading toward 19–20%. Phase 2 begins next week. Sleep 9 hours tonight.</p></div><div class="rest-item"><h4>Assessment</h4><p>Take progress photos. Compare to Day 1. Trust the data over feelings. Re-measure if you have access to a BIA scale.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">13 Jun</span></div><div class="day-type-badge type-upper">Upper #2 · W4 Deload</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Dumbbell Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Pec Deck</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">15 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Dumbbell Reverse Flye</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">6-Way DB + Front/Lateral Raises</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">4 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">20 kg</td><td class="ex-rest">1–2 min</td></tr></table>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">14 Jun</span></div><div class="day-type-badge type-cardio">LISS + Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">60-min Zone 2 — go outdoors. Sunlight, fresh air, breathe.</div><div class="cardio-item">This is the last "easy" deload week. Phase 2 starts Monday.</div></div></div></div>
+  </div>
+</div>
+
+<!-- WEEKS 5–8: Phase 2 -->
+<div class="week-panel" id="week-5">
+  <div class="week-header"><div class="week-title">WEEK 05</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">15 Jun – 21 Jun 2026</div><div class="week-theme">Phase 2 Opens · Intensification Begins</div>
+    <div class="week-focus">Welcome to Phase 2. The deficit deepens to 600 kcal/day. Cardio volume escalates. HIIT sessions become sprint-focused. The body wants to plateau — you are going to prevent that by increasing the demand. Loads from W5 of your program are your strength targets.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>~1,850</strong> <span>kcal/day (600 deficit)</span></div><div class="macro-pill"><strong>180g</strong> <span>protein</span></div><div class="macro-pill"><strong>140g</strong> <span>carbs</span></div><div class="macro-pill"><strong>50g</strong> <span>fat</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">15 Jun</span></div><div class="day-type-badge type-recovery">Recovery</div></div><div class="day-body"><div class="cardio-block"><h4>PROTOCOL</h4><div class="cardio-item">40-min Zone 2 + mobility. Begin adding 5–10 min of cold shower post-workout for recovery.</div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">16 Jun</span></div><div class="day-type-badge type-lower">Lower #1 · W5 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">92.5 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Deficit Deadlift</div><div class="ex-note">2" deficit — quad dominant</div></td><td class="ex-sets">2 × 6</td><td class="ex-load">98 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Seated Leg Curl</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">50 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name">Leg Extensions</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">50 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Hip Thrust</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">60 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Hanging Leg Raise</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS CARDIO</h4><div class="cardio-item">30-min incline treadmill (12% incline, 5 km/h). Heart rate: 70–75% max.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">17 Jun</span></div><div class="day-type-badge type-upper">Upper #1 · W5 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">72 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Lat Pulldown</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">25 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Overhead Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">14 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Eccentric Cable Row</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">30 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flyes</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">10 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Triceps Kickback</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">12.5 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Leg Raises + Ab Roller</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT (Phase 2 escalation)</h4><div class="cardio-item">10 rounds: 20 sec all-out sprint → 40 sec rest (treadmill or track)</div><div class="cardio-item">This is Twight-style suffering. Earn it.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">18 Jun</span></div><div class="day-type-badge type-lower">Lower #2 · W5 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">115 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">80 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Bulgarian Split Squat</div><div class="ex-note">Rear foot elevated 12"</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate DB</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Leg Extension</div></td><td class="ex-sets">3 × 20</td><td class="ex-load">32.5 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Leg Curl</div></td><td class="ex-sets">2 × 20</td><td class="ex-load">32.5 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">70 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Ab Roller</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">30-min incline walk. Fasted if possible (morning session)</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">19 Jun</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>Target Check</h4><p>You should be 2.7–4.5 kg down from Day 1 by now. Body fat approaching 18%. If plateaued, increase LISS by 10 min/session next week.</p></div><div class="rest-item"><h4>Recovery</h4><p>Cold shower or ice bath 10 min. Epsom salt bath if available. Legs should be talking to you — that means they're growing.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">20 Jun</span></div><div class="day-type-badge type-upper">Upper #2 · W5 Program</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Dumbbell Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Pec Deck</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">15 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Dumbbell Reverse Flye</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">10 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">6-Way DB + Lateral Raise</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">10 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">BB</td><td class="ex-rest">1–2 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">10 rounds: 20 sec all-out sprint → 40 sec rest. Then 10-min walk.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">21 Jun</span></div><div class="day-type-badge type-cardio">LISS + Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">60-min Zone 2. Outdoor walk/jog. Keep heart rate steady.</div><div class="cardio-item">Refeed: +350 kcal carbs. Total ~2,200 kcal today.</div></div></div></div>
+  </div>
+</div>
+
+<!-- WEEKS 6, 7, 8 — condensed summary format for space -->
+<div class="week-panel" id="week-6">
+  <div class="week-header"><div class="week-title">WEEK 06</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">22 Jun – 28 Jun 2026</div><div class="week-theme">Digging Deeper · Carb Cycling Begins</div>
+    <div class="week-focus">Introduce true carb cycling this week. High-carb days (Tuesday, Thursday — heavy lifting days). Low-carb days (Wednesday, Saturday). No-carb evenings on non-training days. Cardio escalates to 35 min post-weights. Sprint intervals extend to 12 rounds.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>High Days</strong> <span>2,000 kcal / 200g carbs</span></div><div class="macro-pill"><strong>Low Days</strong> <span>1,750 kcal / 80g carbs</span></div><div class="macro-pill"><strong>Protein all days</strong> <span>185g</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">22 Jun</span></div><div class="day-type-badge type-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">Low-carb day. 40-min Zone 2. Full mobility.</div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">23 Jun</span></div><div class="day-type-badge type-lower">Lower #1 · W6 Program · HIGH CARB</div></div><div class="day-body">
+      <div class="day-desc">Squat progresses to 97.5 kg × 6 reps. Deficit deadlift skipped this week (noted injury note in log) — replace with Leg Press at 110 kg. Post-weights: 35-min incline walk.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">92.5 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press (sub for deficit DL)</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">110 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Seated Leg Curl</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">40 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Cable Pull-Through</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">22.5 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Calf Raises</div></td><td class="ex-sets">2 × 20</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Hanging Leg Raise</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">24 Jun</span></div><div class="day-type-badge type-upper">Upper #1 · W6 Program · LOW CARB</div></div><div class="day-body">
+      <div class="day-desc">Bench press stays at 80 kg × 6 reps. Machine chest press added as secondary. Sprint HIIT: 12 rounds post-weights.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">72 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Lat Pulldown</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">40 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">6-Way DB Shoulder Complex</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">Light</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Eccentric Cable Row</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">35 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Machine Chest Press</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">45 kg</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Triceps Kickback</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">17.5 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Dragon Flags</div></td><td class="ex-sets">3 × max</td><td class="ex-load">BW</td><td class="ex-rest">1–2 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">12 rounds: 20 sec sprint → 40 sec rest</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">25 Jun</span></div><div class="day-type-badge type-lower">Lower #2 · W6 Program · HIGH CARB</div></div><div class="day-body">
+      <div class="day-desc">Deadlift: 4 sets at 115 kg. Squat: 90 kg. Bulgarian split squat added. Post-weights: 35-min incline walk.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">115 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">80 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate DB</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Leg Extension</div></td><td class="ex-sets">3 × 20</td><td class="ex-load">30 kg</td><td class="ex-rest">0 min</td></tr>
+      <tr><td><div class="ex-name"><span class="superset-marker">A</span>Leg Curl</div></td><td class="ex-sets">2 × 20</td><td class="ex-load">40 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">AB Roller</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">26 Jun</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>Mid-Program Check</h4><p>Halfway through Week 6 of 11. You should be 4–5.9 kg lighter. Fat nearing 17–18%. Strength should be maintained. If not — protein is too low.</p></div><div class="rest-item"><h4>Mental Note</h4><p>"Suffer in silence. Suffer with purpose." — Mark Twight. The plateau is a test. Don't adjust down. Adjust up.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">27 Jun</span></div><div class="day-type-badge type-upper">Upper #2 · W6 Program · LOW CARB</div></div><div class="day-body">
+      <div class="day-desc">Weighted pull-ups at 45 kg external (belt). Incline press DB at 28 kg. Cable row. Sprint HIIT 12 rounds.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up (weighted)</div></td><td class="ex-sets">5 × 6</td><td class="ex-load">BW+5 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">DB Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">22 kg DBs</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Cable Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">40 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flyes</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">12.5 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Dumbbell Reverse Flye</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">7 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Front/Lateral Raise</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">20 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">12 rounds: 20 sec all-out → 40 sec rest</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">28 Jun</span></div><div class="day-type-badge type-cardio">LISS + Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">65-min Zone 2 outdoor. Refeed: +350 kcal carbs — use them wisely.</div></div></div></div>
+  </div>
+</div>
+
+<div class="week-panel" id="week-7">
+  <div class="week-header"><div class="week-title">WEEK 07</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">29 Jun – 5 Jul 2026</div><div class="week-theme">Pressure Maximum · No Compromises</div>
+    <div class="week-focus">Week 7 is where most people break. You are not most people. Squat hits 100 kg for heavy singles. Deadlift: 115+ kg. Cardio post-weights hits 40 min. Sprint intervals: 14 rounds. Carb cycling continues. The body is burning — keep the pressure on.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>High Days</strong> <span>1,950 kcal / 190g carbs</span></div><div class="macro-pill"><strong>Low Days</strong> <span>1,700 kcal / 70g carbs</span></div><div class="macro-pill"><strong>Protein</strong> <span>185–190g all days</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">29 Jun</span></div><div class="day-type-badge type-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">40-min easy walk. Foam roll. Hip mobility sequence. Low-carb day.</div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">30 Jun</span></div><div class="day-type-badge type-lower">Lower #1 · W7 Program · HIGH CARB</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 4</td><td class="ex-load">95 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Hip Thrust</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">60 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">110 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Sliding Leg Curl</div></td><td class="ex-sets">2 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1–2 min</td></tr>
+      <tr><td><div class="ex-name">DB Walking Lunge</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Standing Calf Raise</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">Heavy</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">40-min incline treadmill. Steady and deliberate.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">1 Jul</span></div><div class="day-type-badge type-upper">Upper #1 · W7 Program · LOW CARB</div></div><div class="day-body">
+      <div class="day-desc">Bench press stays heavy. Pull-up volume high. Sprint finisher: 14 rounds. Low-carb day — lean into the discomfort.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">75 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pull-Ups</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">DB Shoulder Press</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">18 kg DBs</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Eccentric Cable Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">40 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flyes + Face Pull superset</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Skull Crusher / Triceps Pressdown</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">14 rounds: 20 sec all-out sprint → 40 sec rest. Maximum output.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">2 Jul</span></div><div class="day-type-badge type-lower">Lower #2 · W7 · HIGH CARB</div></div><div class="day-body">
+      <div class="day-desc">Deadlift at 117.5 kg. Squat secondary at 92.5 kg. Hip thrust at 65 kg. This is your strongest session of the week — make it count.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">119 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">82.5 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">65 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Extension / Curl superset</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Ab Roller / Dragon Flags</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">40-min incline walk. Keep the work up.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">3 Jul</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>Week 7 Self-Assessment</h4><p>Body fat should be 16–17%. Weight down 5–6.8 kg. You're in the hard middle of the program. Everything hurts. Push through.</p></div><div class="rest-item"><h4>Sleep Protocol</h4><p>10 pm lights out. Pre-sleep: casein protein shake. Magnesium glycinate 400mg. Dark, cool room (18–20°C).</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">4 Jul</span></div><div class="day-type-badge type-upper">Upper #2 · W7 · LOW CARB</div></div><div class="day-body">
+      <div class="day-desc">Weighted pull-ups increase. Incline press maintained. Cable row. HIIT: 14 rounds.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up (weighted)</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW+7.5 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">65 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Dumbbell Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Heavy</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flye + Face Pull</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Lateral Raises</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">22 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">14 rounds: 20 sec sprint → 40 sec rest</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">5 Jul</span></div><div class="day-type-badge type-cardio">LISS + Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">70-min Zone 2 outdoor. Final refeed before the hard push of Weeks 8–9.</div></div></div></div>
+  </div>
+</div>
+
+<div class="week-panel" id="week-8">
+  <div class="week-header"><div class="week-title">WEEK 08</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">6 Jul – 12 Jul 2026</div><div class="week-theme">Peak Intensity · Final Phase 2 Push</div>
+    <div class="week-focus">The final week of Phase 2. Maximum cardio volume. Sprint intervals peak at 15 rounds. Post-weights cardio: 40–45 min. Strength work: maintain loads, do not attempt PRs — preserve the muscle, destroy the fat. End of week: assessment photos and measurements.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>High Days</strong> <span>1,900 kcal / 180g carbs</span></div><div class="macro-pill"><strong>Low Days</strong> <span>1,650 kcal / 60g carbs</span></div><div class="macro-pill"><strong>Protein</strong> <span>190g all days</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">6 Jul</span></div><div class="day-type-badge type-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">40-min low-impact. Foam roll quads/IT band. Cold shower. Low-carb day.</div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">7 Jul</span></div><div class="day-type-badge type-lower">Lower #1 · High Carb · Peak Volume</div></div><div class="day-body">
+      <div class="day-desc">Match Week 7 lower loads. Squat stays at 100 kg. Add one set of walking lunges as a burnout finisher. Post-weights: 45-min incline walk.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">95 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Hip Thrust</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">65 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">110 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Curl / Extension Superset</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Walking Lunge Burnout</div></td><td class="ex-sets">1 × 30</td><td class="ex-load">BW or light</td><td class="ex-rest">—</td></tr>
+      <tr><td><div class="ex-name">Hanging Leg Raise / Ab Roller</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">45-min incline treadmill walk</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">8 Jul</span></div><div class="day-type-badge type-upper">Upper #1 · Low Carb · 15-Round Sprint</div></div><div class="day-body">
+      <div class="day-desc">All upper exercises at maintained loads. HIIT peaks at 15 rounds. No excuses — this is the climax of Phase 2.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">77.5 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pull-Ups (weighted)</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW+5 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Overhead Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Row (eccentric accentuated)</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">45 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Incline DB Press</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">28 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Triceps + Curl superset</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT — PEAK</h4><div class="cardio-item">15 rounds: 20 sec absolute max effort → 40 sec rest</div><div class="cardio-item">"Go until you think you're done, then do three more." — M. Twight</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">9 Jul</span></div><div class="day-type-badge type-lower">Lower #2 · High Carb</div></div><div class="day-body">
+      <div class="day-desc">Deadlift at 120 kg. Squat secondary at 95 kg. This is the heaviest lower session of the program. Respect it. Execute perfectly.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">122 kg</td><td class="ex-rest">4–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">84 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Heavy DB</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">70 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Ab Roller + Dragon Flags</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">45-min incline treadmill — this is the last big cardio push before the deload.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">10 Jul</span></div><div class="day-type-badge type-rest">Full Rest · Phase 2 Complete</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>Assessment</h4><p>Weigh in. Take photos. Measure waist, chest, hips, thighs. At 8 weeks: target 14–16% body fat. Weight: 74.8–77.2 kg. You should look and feel dramatically different.</p></div><div class="rest-item"><h4>Next Week</h4><p>Phase 3 begins. Week 9 is a strategic deload before the final 2-week push to the finish. Prepare mentally for the final sprint.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">11 Jul</span></div><div class="day-type-badge type-upper">Upper #2 · Low Carb · Final Phase 2</div></div><div class="day-body">
+      <div class="day-desc">Full upper session. Weighted pull-ups, incline press, rows, HIIT. Make this count — it's the last max-effort HIIT session for 10 days.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up (weighted)</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+10 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">63 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">50 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flye 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">12 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Lateral Raise + Front Raise</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">22 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">15 rounds: 20 sec max effort → 40 sec rest. Last peak HIIT session.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">12 Jul</span></div><div class="day-type-badge type-cardio">LISS + Last Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">75-min Zone 2. Final large refeed: +400 kcal. Restock glycogen before the Phase 3 deload.</div></div></div></div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="week-panel" id="week-9">
+  <div class="week-header"><div class="week-title">WEEK 09</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">13 Jul – 19 Jul 2026</div><div class="week-theme">Phase 3 · Strategic Deload · Final Approach</div>
+    <div class="week-focus">The machine needs maintenance before the final sprint. Reduce strength volume by 30–40%. Maintain cardio at moderate levels. Eat slightly above deficit to restore hormones and glycogen. Come out of this week stronger, leaner, and mentally ready to finish what you started.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>~2,100</strong> <span>kcal/day (small deficit)</span></div><div class="macro-pill"><strong>185g</strong> <span>protein</span></div><div class="macro-pill"><strong>195g</strong> <span>carbs</span></div><div class="macro-pill"><strong>55g</strong> <span>fat</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">13 Jul</span></div><div class="day-type-badge type-recovery">Active Recovery</div></div><div class="day-body"><div class="day-desc">40-min Zone 2. Full body mobility. Focus on any lingering soreness points — thoracic spine, hip flexors, hamstrings.</div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">14 Jul</span></div><div class="day-type-badge type-lower">Lower Deload</div></div><div class="day-body">
+      <div class="day-desc">Reduce sets by ~40%. Keep intensity, cut volume. The goal this week is recovery and CNS reset.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">90 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">100 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">60 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Curl / Extension</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Ab Work</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS (reduced)</h4><div class="cardio-item">25-min moderate incline walk. No sprints today.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">15 Jul</span></div><div class="day-type-badge type-upper">Upper Deload</div></div><div class="day-body">
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">70 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pull-Ups</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">DB Shoulder Press</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Row</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Flyes / Lateral Raises</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>MODERATE HIIT</h4><div class="cardio-item">8 rounds: 20 sec moderate effort → 40 sec rest. Not max effort today.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">16 Jul</span></div><div class="day-type-badge type-lower">Lower Deload #2</div></div><div class="day-body">
+      <div class="day-desc">Deadlift controlled at 110 kg × 3 sets × 3 reps. Prioritize technique over load.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">110 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">2 × 5</td><td class="ex-load">90 kg</td><td class="ex-rest">3 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">60 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Isolation work (calves, abs)</div></td><td class="ex-sets">2 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">25-min Zone 2</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">17 Jul</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>Deload Intent</h4><p>Itching to train? Good. That's exactly where you want to be going into Week 10. Channel it. Don't touch the weights.</p></div><div class="rest-item"><h4>Nutrition</h4><p>Slightly higher carbs this week are intentional — glycogen repletion boosts performance and leptin. Trust the process.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">18 Jul</span></div><div class="day-type-badge type-upper">Upper Deload #2</div></div><div class="day-body">
+      <div class="day-desc">Full upper session at reduced volume. Focus on mind-muscle connection and clean movement patterns.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Incline Press</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">57.5 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Ups</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">BW</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Lateral Raises + Rear Flyes</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Curls + Triceps Pushdown</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr></table>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">19 Jul</span></div><div class="day-type-badge type-cardio">LISS — Longer</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">75-min Zone 2. Outdoors, fasted. Podcast or music. This is mind-clearing movement.</div><div class="cardio-item">No refeed this week — calorie intake is already bumped. Eat clean maintenance macros.</div></div></div></div>
+  </div>
+</div>
+
+<div class="week-panel" id="week-10">
+  <div class="week-header"><div class="week-title">WEEK 10</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">20 Jul – 26 Jul 2026</div><div class="week-theme">The Final Sprint Begins · Reignite the Engine</div>
+    <div class="week-focus">You are rested, hungry, and primed. This is the second-to-last week. Return to high intensity. Deficit drops to 700 kcal. HIIT hits 15+ rounds. Cardio post-weights: 40–45 min. The body is now metabolically efficient — you need to keep the pressure unrelenting. One week after this and it's done.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>~1,800</strong> <span>kcal/day (700 deficit)</span></div><div class="macro-pill"><strong>190g</strong> <span>protein</span></div><div class="macro-pill"><strong>130g</strong> <span>carbs (training days)</span></div><div class="macro-pill"><strong>45g</strong> <span>fat</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">20 Jul</span></div><div class="day-type-badge type-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">40-min Zone 2. Low-carb day. Prioritize protein. Your body is rested and ready — let it warm up gradually.</div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">21 Jul</span></div><div class="day-type-badge type-lower">Lower · Full Intensity Return</div></div><div class="day-body">
+      <div class="day-desc">Return to peak loads from Week 8. Squat at 100 kg. The deload means you should feel stronger. Take advantage of it.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">97.5 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">115 kg</td><td class="ex-rest">3–5 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">110 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">65 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Curl / Extension superset</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Dragon Flags</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">45-min incline treadmill (12% incline, 5.5 km/h)</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">22 Jul</span></div><div class="day-type-badge type-upper">Upper · Sprint Peak</div></div><div class="day-body">
+      <div class="day-desc">Bench press back to 82.5 kg. Weighted pull-ups: BW+10 kg. Sprint HIIT: 15 rounds. The deload fuel is still in the tank — use it.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">75 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Weighted Pull-Ups</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW+10 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">DB Overhead Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">20 kg DBs</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">45 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Incline DB Press</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">28 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Triceps + Bicep superset</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">15 rounds: 20 sec absolute max → 40 sec rest</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">23 Jul</span></div><div class="day-type-badge type-lower">Lower #2 · Full Intensity</div></div><div class="day-body">
+      <div class="day-desc">Deadlift peaks: attempt 122.5 kg if feeling strong. Squat secondary at 95–97.5 kg. Bulgarian split squats for unilateral stability. 45-min post-weights incline.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">122 kg</td><td class="ex-rest">4–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">84 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Heavy DB</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">70 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Ab Roller + Hanging Leg Raise</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS</h4><div class="cardio-item">45-min incline walk. Zone 2–3 on last 10 min (push it slightly).</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">24 Jul</span></div><div class="day-type-badge type-rest">Full Rest</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>One Week Left</h4><p>You are one week away from the finish line. Body fat should be approaching 13–14%. Weight ~74–76.2 kg. The final week starts Monday.</p></div><div class="rest-item"><h4>Mindset</h4><p>"The last push is where character is built. Anyone can train when it's comfortable." — G. Joujon-Roche</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">25 Jul</span></div><div class="day-type-badge type-upper">Upper #2 · Full Volume</div></div><div class="day-body">
+      <div class="day-desc">Weighted pull-ups: BW+10 kg. Incline press: 67.5 kg. Cable flye 21s. HIIT: 15 rounds. Penultimate HIIT session of the program.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up (weighted)</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+10 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">63 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">55 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flye 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">12 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Lateral / Front Raise combo</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">22 kg</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>SPRINT HIIT</h4><div class="cardio-item">15 rounds: 20 sec max effort → 40 sec rest</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SUNDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">26 Jul</span></div><div class="day-type-badge type-cardio">LISS + Final Refeed</div></div><div class="day-body"><div class="cardio-block"><h4>CARDIO</h4><div class="cardio-item">75-min Zone 2. Last refeed of the program: +300 kcal carbs.</div><div class="cardio-item">Eat clean, sleep 9 hours. Tomorrow begins the final week.</div></div></div></div>
+  </div>
+</div>
+
+<div class="week-panel" id="week-11">
+  <div class="week-header"><div class="week-title">WEEK 11</div>
+    <div style="font-size:13px;color:var(--gray-600);letter-spacing:2px;font-family:'DM Mono',monospace;margin-bottom:2px;">27 Jul – 2 Aug 2026</div><div class="week-theme">THE FINAL PUSH · Hold The Line · Emerge</div>
+    <div class="week-focus">This is it. The last 7 days of the program. Maximum deficit. Cardio at its highest frequency. Strength maintained to preserve every gram of muscle. By Sunday, you will have done it. The machine has been built. Hold the line no matter how hard it gets.</div>
+    <div class="week-macros"><div class="macro-pill"><strong>~1,750</strong> <span>kcal/day (max deficit)</span></div><div class="macro-pill"><strong>195g</strong> <span>protein</span></div><div class="macro-pill"><strong>110g</strong> <span>carbs</span></div><div class="macro-pill"><strong>40g</strong> <span>fat</span></div><div class="macro-pill" style="border-color:#c0392b40; color:var(--red)"><strong>No refeed</strong> <span>this week</span></div></div>
+  </div>
+  <div class="days-grid">
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">MONDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">27 Jul</span></div><div class="day-type-badge type-recovery">Recovery + Fasted Cardio</div></div><div class="day-body">
+      <div class="day-desc">Fasted 45-min Zone 2 walk. Black coffee only pre-cardio. This is the final recovery day of the program — use it well.</div>
+      <div class="cardio-block"><h4>PROTOCOL</h4><div class="cardio-item">45-min fasted Zone 2 walk (empty stomach, black coffee OK)</div><div class="cardio-item">15-min mobility: hip flexors, thoracic rotation, hamstrings</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">TUESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">28 Jul</span></div><div class="day-type-badge type-lower">Lower — Final Squat Session</div></div><div class="day-body">
+      <div class="day-desc">The last heavy lower session. Match or slightly beat Week 10 loads. Leave everything on the floor. 45-min incline post-weights.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Back Squat</div><div class="ex-note">Final squat session — make it personal</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">97.5 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Leg Press</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">110 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">70 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Heavy</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Curl / Extension superset</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Dragon Flags / Ab Roller</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>POST-WEIGHTS — FINAL INCLINE SESSION</h4><div class="cardio-item">45-min incline walk (12% incline, 5.5 km/h). Grind this out.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">WEDNESDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">29 Jul</span></div><div class="day-type-badge type-upper">Upper — Final Sprint Day</div></div><div class="day-body">
+      <div class="day-desc">Last HIIT session of the program. Give absolutely everything. Bench at 82.5 kg. Weighted pull-ups. Then: 16 rounds sprint intervals. Your final test.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Barbell Bench Press</div><div class="ex-note">Final bench session of the program</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">77 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Weighted Pull-Ups</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+10 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">DB Overhead Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">20 kg DBs</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Row + Face Pull superset</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">45 kg</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Incline DB Press</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">30 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Triceps + Curl superset</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block" style="border-color:#c0392b30; background:#1a0505;">
+        <h4 style="color:var(--red)">FINAL SPRINT SESSION — 16 ROUNDS</h4>
+        <div class="cardio-item">16 rounds: 20 sec absolute maximum effort sprint → 40 sec rest</div>
+        <div class="cardio-item">This is the last HIIT session of the program. Leave nothing behind.</div>
+        <div class="cardio-item">"Pain is temporary. Quitting lasts forever." Finish it.</div>
+      </div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">THURSDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">30 Jul</span></div><div class="day-type-badge type-lower">Lower — Final Deadlift Session</div></div><div class="day-body">
+      <div class="day-desc">The final deadlift session. Attempt 122.5–125 kg if feeling strong — this is a celebration of everything you've built. 45-min incline after.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Deadlift</div><div class="ex-note">Final deadlift of the program. Honour it.</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">123 kg</td><td class="ex-rest">4–5 min</td></tr>
+      <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">95 kg</td><td class="ex-rest">3–4 min</td></tr>
+      <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">65 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Leg Extension / Curl burnout</div></td><td class="ex-sets">3 × 20</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Full AB circuit</div><div class="ex-note">Dragon flags, leg raises, ab roller</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">BW</td><td class="ex-rest">1 min</td></tr></table>
+      <div class="cardio-block"><h4>FINAL INCLINE WALK</h4><div class="cardio-item">45-min at 12% incline. Last structured cardio session of the 11-week block.</div></div>
+    </div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name rest">FRIDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">31 Jul</span></div><div class="day-type-badge type-rest">Full Rest · Final Rest Day</div></div><div class="rest-content"><div class="rest-grid"><div class="rest-item"><h4>You Did It</h4><p>You have completed 10.5 weeks of relentless, structured transformation. Rest completely today. Sleep 9 hours. Take progress photos in the morning, fasted.</p></div><div class="rest-item"><h4>Tomorrow</h4><p>Saturday is your final upper session. Sunday is your final assessment. The machine is forged. Hold the line one last time.</p></div></div></div></div>
+    <div class="day-card"><div class="day-header"><div class="day-name active-day">SATURDAY<span style="font-size:12px;color:var(--gray-600);font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">1 Aug</span></div><div class="day-type-badge type-upper">Upper — Final Training Session</div></div><div class="day-body">
+      <div class="day-desc">The last workout of the program. Full upper session. No HIIT today — celebrate with strength. Every rep is earned. Leave the gym knowing what you're made of.</div>
+      <table class="ex-table"><tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+      <tr><td><div class="ex-name">Wide-Grip Pull-Up (weighted)</div><div class="ex-note">The final set of the program</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+10 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Barbell Incline Press</div></td><td class="ex-sets">4 × 8</td><td class="ex-load">63 kg</td><td class="ex-rest">2–3 min</td></tr>
+      <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">55 kg</td><td class="ex-rest">2 min</td></tr>
+      <tr><td><div class="ex-name">Cable Flye 21s + Face Pull superset</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">Moderate</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">Lateral Raises</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Light</td><td class="ex-rest">1 min</td></tr>
+      <tr><td><div class="ex-name">EZ Bar Curl 21s — final set</div></td><td class="ex-sets">3 × 21</td><td class="ex-load">22 kg</td><td class="ex-rest">1 min</td></tr></table>
+    </div></div>
+    <div class="day-card" style="border-color:#27ae6040;">
+      <div class="day-header" style="background:#0a1a0d;">
+        <div class="day-name" style="color:#2ecc71;">SUNDAY<span style="font-size:12px;color:#2ecc71;opacity:0.6;font-family:'DM Sans',sans-serif;font-weight:400;margin-left:10px;letter-spacing:1px;">2 Aug</span></div>
+        <div class="day-type-badge" style="background:#27ae6018;color:#2ecc71;border:1px solid #27ae6030;">PROGRAM COMPLETE</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc" style="color:#5dcc85;">Final assessment day. 11 weeks of work culminates today. Measure everything. Compare to Day 1. Document your transformation.</div>
+        <div class="cardio-block" style="background:#0a1a0d; border-color:#27ae6030;">
+          <h4 style="color:#2ecc71;">FINAL ASSESSMENT PROTOCOL</h4>
+          <div class="cardio-item">Morning weigh-in: fasted, after bathroom. Record weight.</div>
+          <div class="cardio-item">Progress photos: front, side, back — same lighting as Day 1.</div>
+          <div class="cardio-item">If access: BIA re-scan for updated body composition.</div>
+          <div class="cardio-item">60-min Zone 2 walk to celebrate. No rush. No goal. Just move.</div>
+          <div class="cardio-item">Target achieved: ~12% body fat, muscle mass maintained/increased.</div>
+          <div class="cardio-item">"You are no longer who you were 11 weeks ago. Welcome to the machine." </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COACH NOTE -->
+<div class="coach-note">
+  <h2>COACH'S FINAL WORDS</h2>
+  <p><strong>On strength during a cut:</strong> Your lifts — 120 kg squat, 100 kg bench, 140 kg deadlift — are serious numbers. In a deficit, you may not PR. That's fine. The goal is to maintain within 5% while stripping 20+ lbs of fat. Any strength gains are a bonus and a sign your protein and training are dialed in.</p>
+  <p><strong>On the injury note:</strong> Your log shows deficit deadlifts were skipped in Week 6. Listen to your body on this. Substitute Leg Press, Romanian Deadlifts, or GHRs whenever the low back feels compromised. The program is a framework — your longevity matters more than the prescription.</p>
+  <p><strong>On the phase angle:</strong> Your 7.4° phase angle is excellent. This means your cells are healthy and you recover well. This is your secret weapon — use it. High-intensity work is something you can handle better than most.</p>
+  <p><strong>On plateaus:</strong> If the scale doesn't move for 10+ days, do not panic. First: audit the food log honestly. Second: add 10 min to all cardio sessions. Third: try a 24-hr water fast on a rest day. The body will respond.</p>
+  <p><strong>On the endgame:</strong> 12% body fat is a serious, athletic physique. At 81.6 kg starting weight, you are targeting roughly 71–73.5 kg at completion. That's real, visible transformation. The BMI will drop from 27.2 into the normal range. You will look like a different person. Trust the protocol.</p>
+</div>
+
+<script>
+function showWeek(n) {
+  document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('week-' + n).classList.add('active');
+  document.querySelectorAll('.week-btn')[n-1].classList.add('active');
+  document.getElementById('week-' + n).scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+</body>
+</html>
