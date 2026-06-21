@@ -38,168 +38,52 @@ body {
   overflow-x: hidden;
 }
 
-/* ── HERO ── */
-.hero {
-  position: relative;
-  padding: 0;
-  overflow: hidden;
-  border-bottom: 1px solid var(--gold-dim);
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 80% at 70% 50%, #0d1520 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 20% 80%, #1a0a08 0%, transparent 60%),
-    linear-gradient(180deg, #060608 0%, #0a0810 50%, #060608 100%);
-}
-
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 60px 60px;
-  opacity: 0.3;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 40px;
-  align-items: end;
-  padding: 60px 48px 48px;
-}
-
-.hero-eyebrow {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--gold);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.hero-eyebrow::before {
-  content: '';
-  display: block;
-  width: 32px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero-title {
-  font-family: 'Oswald', sans-serif;
-  font-size: clamp(40px, 7vw, 88px);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -1px;
-  color: var(--white);
-  text-transform: uppercase;
-}
+.hero { position: relative; padding: 0; overflow: hidden; border-bottom: 1px solid var(--gold-dim); }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 70% 50%, #0d1520 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, #1a0a08 0%, transparent 60%), linear-gradient(180deg, #060608 0%, #0a0810 50%, #060608 100%); }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; opacity: 0.3; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%); }
+.hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; padding: 60px 48px 48px; }
+.hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.hero-title { font-family: 'Oswald', sans-serif; font-size: clamp(40px, 7vw, 88px); font-weight: 700; line-height: 0.92; letter-spacing: -1px; color: var(--white); text-transform: uppercase; }
 .hero-title .vol { font-size: 0.4em; color: var(--gold); letter-spacing: 6px; font-weight: 400; display: block; margin-bottom: 8px; }
 .hero-title .accent { color: var(--gold); }
 .hero-title .sub-title { display: block; font-size: 0.38em; color: var(--white-dim); font-weight: 300; letter-spacing: 8px; margin-top: 12px; text-transform: uppercase; }
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  min-width: 280px;
-}
-.hstat {
-  background: var(--panel);
-  padding: 14px 18px;
-}
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; min-width: 280px; }
+.hstat { background: var(--panel); padding: 14px 18px; }
 .hstat-label { font-size: 10px; color: var(--white-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
 .hstat-val { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 500; }
 .hstat-val.gold { color: var(--gold); }
 .hstat-val.green { color: var(--green-bright); }
 .hstat-val.red { color: var(--red-bright); }
 
-/* ── BATMAN QUOTE BANNER ── */
-.quote-banner {
-  padding: 28px 48px;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(90deg, #0c0810 0%, var(--off-black) 50%, #080c10 100%);
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.quote-icon {
-  font-family: 'Oswald', sans-serif;
-  font-size: 72px;
-  color: var(--gold);
-  opacity: 0.2;
-  line-height: 1;
-  flex-shrink: 0;
-  margin-top: -16px;
-}
-.quote-text {
-  font-style: italic;
-  font-size: 15px;
-  color: var(--white-dim);
-  line-height: 1.8;
-  max-width: 900px;
-}
+.quote-banner { padding: 28px 48px; border-bottom: 1px solid var(--border); background: linear-gradient(90deg, #0c0810 0%, var(--off-black) 50%, #080c10 100%); display: flex; align-items: center; gap: 24px; }
+.quote-icon { font-family: 'Oswald', sans-serif; font-size: 72px; color: var(--gold); opacity: 0.2; line-height: 1; flex-shrink: 0; margin-top: -16px; }
+.quote-text { font-style: italic; font-size: 15px; color: var(--white-dim); line-height: 1.8; max-width: 900px; }
 .quote-text strong { color: var(--white); font-style: normal; font-weight: 500; }
 .quote-cite { display: block; margin-top: 8px; font-style: normal; font-size: 11px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; }
 
-/* ── SECTIONS ── */
 .section { padding: 40px 48px; border-bottom: 1px solid var(--border); }
-.section-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  color: var(--gold);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.section-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
 .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-/* ── BATMAN REFERENCE ── */
-.batman-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.batman-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px;
-}
+.schedule-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 4px; }
+.sched-day { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; text-align: center; }
+.sched-day.training { border-color: var(--gold-dim); }
+.sched-day.cardio-only { border-color: #1a2a3a; }
+.sched-day-name { font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--white-dim); margin-bottom: 6px; }
+.sched-day.training .sched-day-name { color: var(--gold); }
+.sched-day.cardio-only .sched-day-name { color: var(--blue-bright); }
+.sched-day-type { font-size: 10px; color: var(--white-muted); letter-spacing: 1px; }
+
+.batman-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.batman-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
 .batman-card.highlight { border-color: var(--gold-dim); background: #0e0d11; }
 .bc-label { font-size: 10px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; font-family: 'DM Mono', monospace; }
 .bc-title { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: 1px; color: var(--white); margin-bottom: 8px; }
 .bc-body { font-size: 13px; color: var(--white-dim); line-height: 1.7; }
 .bc-body strong { color: var(--white); font-weight: 500; }
 
-/* ── PHASE BLOCKS ── */
-.phases-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  margin-top: 20px;
-}
+.phases-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 20px; }
 .phase-blk { background: var(--panel); padding: 22px; }
 .phase-blk-id { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--white-muted); text-transform: uppercase; margin-bottom: 8px; }
 .phase-blk-title { font-family: 'Oswald', sans-serif; font-size: 17px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
@@ -208,13 +92,7 @@ body {
 .phase-blk.pc .phase-blk-title { color: var(--blue-bright); }
 .phase-blk p { font-size: 13px; color: var(--white-dim); line-height: 1.7; }
 
-/* ── TARGETS ── */
-.targets-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 4px;
-}
+.targets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
 .target-blk { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; }
 .target-blk h3 { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
 .t-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #111118; font-size: 13px; align-items: center; }
@@ -222,118 +100,41 @@ body {
 .t-row .label { color: var(--white-dim); }
 .t-row .val { font-family: 'DM Mono', monospace; color: var(--gold); font-size: 12px; }
 
-/* ── WEEK NAV ── */
-.week-nav {
-  padding: 18px 48px;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
-  background: var(--off-black);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
+.week-nav { padding: 18px 48px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: var(--off-black); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
 .phase-sep { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--white-muted); letter-spacing: 2px; text-transform: uppercase; margin: 0 4px; }
-.wbtn {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--white-muted);
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  padding: 7px 13px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.15s;
-  letter-spacing: 1px;
-}
+.wbtn { background: var(--panel); border: 1px solid var(--border); color: var(--white-muted); font-family: 'DM Mono', monospace; font-size: 11px; padding: 7px 13px; border-radius: 4px; cursor: pointer; transition: all 0.15s; letter-spacing: 1px; }
 .wbtn:hover { border-color: var(--gold-dim); color: var(--white); }
 .wbtn.active { background: var(--gold); border-color: var(--gold); color: var(--black); font-weight: 600; }
 .wbtn.deload { border-color: #1a2a3a; }
 .wbtn.deload.active { background: var(--blue-bright); border-color: var(--blue-bright); color: var(--white); }
 
-/* ── WEEK PANEL ── */
 .week-panel { display: none; }
 .week-panel.active { display: block; }
-
-.week-hdr {
-  padding: 36px 48px 24px;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--off-black) 0%, var(--black) 100%);
-}
+.week-hdr { padding: 36px 48px 24px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, var(--off-black) 0%, var(--black) 100%); }
 .week-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 8px; }
-.week-name {
-  font-family: 'Oswald', sans-serif;
-  font-size: clamp(32px, 5vw, 60px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--white);
-}
+.week-name { font-family: 'Oswald', sans-serif; font-size: clamp(32px, 5vw, 60px); font-weight: 700; line-height: 1; letter-spacing: 1px; text-transform: uppercase; color: var(--white); }
 .week-theme { margin-top: 6px; font-size: 12px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-family: 'DM Mono', monospace; }
 .week-focus { margin-top: 12px; font-size: 14px; color: var(--white-dim); max-width: 780px; line-height: 1.8; font-style: italic; }
 .week-focus strong { color: var(--white); font-style: normal; }
-.week-macros {
-  display: flex;
-  gap: 12px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-}
-.macro-chip {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 7px 14px;
-  font-size: 12px;
-}
+.week-macros { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.macro-chip { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 7px 14px; font-size: 12px; }
 .macro-chip strong { color: var(--white); font-weight: 500; }
 .macro-chip span { color: var(--white-muted); }
 
-/* ── DAYS ── */
 .days-wrap { padding: 24px 48px; display: flex; flex-direction: column; gap: 14px; }
-
-.day-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
+.day-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .day-card.gold-border { border-color: var(--gold-dim); }
+.day-card.blue-border { border-color: #1a3a55; }
 .day-card.rest-card { opacity: 0.7; }
-
-.day-hdr {
-  padding: 13px 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  border-bottom: 1px solid var(--border);
-  background: #0d0d12;
-}
+.day-hdr { padding: 13px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); background: #0d0d12; }
 .day-name-wrap { min-width: 160px; }
-.day-name {
-  font-family: 'Oswald', sans-serif;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  line-height: 1;
-}
+.day-name { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; line-height: 1; }
 .day-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--white-muted); margin-top: 3px; letter-spacing: 1px; }
 .day-name.rest { color: var(--white-muted); }
 .day-name.active { color: var(--white); }
 .day-name.gold { color: var(--gold); }
-
-.day-badge {
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 3px;
-  font-weight: 500;
-  font-family: 'DM Mono', monospace;
-}
+.day-name.blue { color: var(--blue-bright); }
+.day-badge { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; font-weight: 500; font-family: 'DM Mono', monospace; }
 .badge-lower { background: #1a0808; color: #cc4444; border: 1px solid #440000; }
 .badge-upper { background: #080d1a; color: #4488cc; border: 1px solid #001a44; }
 .badge-circuit { background: #0a1208; color: #44bb55; border: 1px solid #0a3010; }
@@ -342,23 +143,12 @@ body {
 .badge-rest { background: #111; color: #444; border: 1px solid #222; }
 .badge-power { background: #120812; color: #aa44cc; border: 1px solid #330033; }
 .badge-complete { background: #0a1a0f; color: #44cc77; border: 1px solid #0a3020; }
-
+.badge-cardio { background: #060c18; color: #5599dd; border: 1px solid #0a2a55; }
 .day-body { padding: 16px 20px; }
 .day-desc { font-size: 13px; color: var(--white-dim); margin-bottom: 14px; line-height: 1.7; font-style: italic; }
 
-/* ── EXERCISE TABLE ── */
 .ex-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 0; }
-.ex-table th {
-  text-align: left;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--white-muted);
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--border);
-  font-weight: 400;
-  font-family: 'DM Mono', monospace;
-}
+.ex-table th { text-align: left; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--white-muted); padding: 6px 10px; border-bottom: 1px solid var(--border); font-weight: 400; font-family: 'DM Mono', monospace; }
 .ex-table td { padding: 9px 10px; border-bottom: 1px solid #0e0e14; vertical-align: top; }
 .ex-table tr:last-child td { border-bottom: none; }
 .ex-name { color: var(--white); font-weight: 500; }
@@ -370,25 +160,11 @@ body {
 .ss.blue { background: var(--blue-bright); }
 .ss.red { background: var(--red-bright); }
 
-/* ── CIRCUIT BLOCK ── */
-.circuit-block {
-  background: #080c08;
-  border: 1px solid #1a2a1a;
-  border-radius: 8px;
-  padding: 16px 18px;
-  margin-top: 12px;
-}
+.circuit-block { background: #080c08; border: 1px solid #1a2a1a; border-radius: 8px; padding: 16px 18px; margin-top: 12px; }
 .circuit-block.gold { background: #0c0a04; border-color: #2a2208; }
 .circuit-block.blue { background: #060810; border-color: #0a1428; }
 .circuit-block.red { background: #0c0404; border-color: #2a0808; }
-.circuit-title {
-  font-family: 'Oswald', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
+.circuit-title { font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
 .circuit-block.green-border .circuit-title { color: var(--green-bright); }
 .circuit-block.gold .circuit-title { color: var(--gold); }
 .circuit-block.blue .circuit-title { color: var(--blue-bright); }
@@ -400,20 +176,12 @@ body {
 .circuit-block.green-border { background: #060c06; border-color: #0a1e0a; }
 .circuit-block.green-border .circuit-item::before { color: var(--green-bright); }
 
-/* ── REST CARDS ── */
 .rest-grid-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .rest-item { background: var(--off-black); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
 .rest-item h4 { font-size: 10px; color: var(--white-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; font-family: 'DM Mono', monospace; }
 .rest-item p { font-size: 13px; color: var(--white-dim); line-height: 1.6; }
 
-/* ── NUTRITION SECTION ── */
-.nutr-section {
-  margin: 0 48px 24px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 22px;
-}
+.nutr-section { margin: 0 48px 24px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
 .nutr-title { font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
 .nutr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .nutr-cell { background: var(--off-black); border-radius: 6px; padding: 10px 14px; }
@@ -423,20 +191,12 @@ body {
 .nutr-notes { font-size: 13px; color: var(--white-dim); line-height: 1.8; }
 .nutr-notes strong { color: var(--white); font-weight: 500; }
 
-/* ── COACH FINAL ── */
 .coach-final { padding: 40px 48px; background: var(--off-black); border-top: 1px solid var(--gold-dim); }
 .coach-final h2 { font-family: 'Oswald', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; }
 .coach-final p { font-size: 14px; color: var(--white-dim); line-height: 1.9; max-width: 820px; margin-bottom: 14px; }
 .coach-final p strong { color: var(--white); font-weight: 500; }
 
-/* ── KICKOFF DAY ── */
-.kickoff-banner {
-  margin: 24px 48px;
-  background: linear-gradient(135deg, #0c0a04 0%, #0a0c10 100%);
-  border: 1px solid var(--gold-dim);
-  border-radius: 10px;
-  padding: 24px;
-}
+.kickoff-banner { margin: 24px 48px; background: linear-gradient(135deg, #0c0a04 0%, #0a0c10 100%); border: 1px solid var(--gold-dim); border-radius: 10px; padding: 24px; }
 .kickoff-banner h3 { font-family: 'Oswald', sans-serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
 .kickoff-banner p { font-size: 13px; color: var(--white-dim); line-height: 1.7; margin-bottom: 8px; }
 .kickoff-banner p strong { color: var(--white); font-weight: 500; }
@@ -448,7 +208,6 @@ body {
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════════ HERO -->
 <div class="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
@@ -474,7 +233,6 @@ body {
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════ QUOTE -->
 <div class="quote-banner">
   <div class="quote-icon">"</div>
   <div class="quote-text">
@@ -483,7 +241,19 @@ body {
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════ BATMAN REFERENCE -->
+<div class="section">
+  <div class="section-label">Weekly Training Schedule</div>
+  <div class="schedule-strip">
+    <div class="sched-day"><div class="sched-day-name">Monday</div><div class="sched-day-type">Full Rest</div></div>
+    <div class="sched-day training"><div class="sched-day-name">Tuesday</div><div class="sched-day-type">Push / Power</div></div>
+    <div class="sched-day training"><div class="sched-day-name">Wednesday</div><div class="sched-day-type">Pull / Legs</div></div>
+    <div class="sched-day cardio-only"><div class="sched-day-name">Thursday</div><div class="sched-day-type">Cardio Only</div></div>
+    <div class="sched-day"><div class="sched-day-name">Friday</div><div class="sched-day-type">Full Rest</div></div>
+    <div class="sched-day training"><div class="sched-day-name">Saturday</div><div class="sched-day-type">Combat Circuit</div></div>
+    <div class="sched-day training"><div class="sched-day-name">Sunday</div><div class="sched-day-type">Pull / Legs Vol. 2</div></div>
+  </div>
+</div>
+
 <div class="section">
   <div class="section-label">The Dark Knight Blueprint · Training Philosophy</div>
   <div class="batman-grid">
@@ -504,13 +274,13 @@ body {
     </div>
     <div class="batman-card">
       <div class="bc-label">Training Split Rationale</div>
-      <div class="bc-title">Push / Pull / Legs → Athletic Circuits</div>
-      <div class="bc-body">Phase 2A uses <strong>hypertrophy-focused PPL</strong> to build the structural mass. Phase 2B transitions to <strong>power and explosiveness</strong> — Olympic variations, plyometrics. Phase 2C introduces <strong>Batman Combat Circuits</strong> — full-body density blocks that build the athletic leanness of a real Dark Knight.</div>
+      <div class="bc-title">4-Day Split: Push / Pull / Combat / Pull</div>
+      <div class="bc-body"><strong>Tuesday is Push/Power, Wednesday is Pull/Legs, Saturday is the Combat Circuit, and Sunday is a second Pull/Legs session.</strong> Thursday is reserved purely for cardio — zero lifting — to protect recovery while still developing the aerobic base that keeps body fat in check during the lean bulk. Monday and Friday are full rest.</div>
     </div>
     <div class="batman-card">
       <div class="bc-label">Nutrition Shift: Controlled Lean Bulk</div>
       <div class="bc-title">Build Without Blurring</div>
-      <div class="bc-body">Phase 1 was a deficit. Phase 2 is a <strong>+200–300 kcal surplus on training days</strong>, maintenance on rest days. The goal: build muscle without allowing body fat to climb above 14%. Protein stays at 2.2g/kg. Carb timing around training becomes critical.</div>
+      <div class="bc-body">Phase 1 was a deficit. Phase 2 is a <strong>+200–300 kcal surplus on training days</strong>, maintenance on rest and cardio days. The goal: build muscle without allowing body fat to climb above 14%. Protein stays at 2.2g/kg. Carb timing around training becomes critical.</div>
     </div>
     <div class="batman-card">
       <div class="bc-label">The Dark Knight Standard</div>
@@ -520,7 +290,6 @@ body {
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════ TARGETS -->
 <div class="section">
   <div class="section-label">Phase 2 Transformation Targets</div>
   <div class="targets-grid">
@@ -538,21 +307,20 @@ body {
       <div class="t-row"><span class="label">Back Squat</span><span class="val">120 → 130 kg</span></div>
       <div class="t-row"><span class="label">Deadlift</span><span class="val">140 → 152.5 kg</span></div>
       <div class="t-row"><span class="label">Bench Press</span><span class="val">100 → 110 kg</span></div>
-      <div class="t-row"><span class="label">Weighted Pull-Up</span><span class="val">BW+10 → BW+20 kg</span></div>
+      <div class="t-row"><span class="label">Weighted Pull-Up</span><span class="val">BW+10 → BW+25 kg</span></div>
       <div class="t-row"><span class="label">Ring Dips</span><span class="val">3 × 10 bodyweight</span></div>
       <div class="t-row"><span class="label">Conditioning</span><span class="val">Batman Circuit sub 20 min</span></div>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════ PHASE OVERVIEW -->
 <div class="section">
   <div class="section-label">12-Week Program Architecture</div>
   <div class="phases-row">
     <div class="phase-blk pa">
       <div class="phase-blk-id">Weeks 1–4 · 1 Aug – 30 Aug</div>
       <div class="phase-blk-title">Phase 2A: The Foundation</div>
-      <p>Hypertrophy-focused Push/Pull/Legs split. High volume, controlled tempo, progressive overload on compounds. Build the structural muscle mass that the Batman physique requires. Slight caloric surplus. This is construction — the scaffold that everything else hangs on.</p>
+      <p>Hypertrophy-focused Push/Pull split. High volume, controlled tempo, progressive overload on compounds. Build the structural muscle mass that the Batman physique requires. Slight caloric surplus. This is construction — the scaffold that everything else hangs on.</p>
     </div>
     <div class="phase-blk pb">
       <div class="phase-blk-id">Weeks 5–8 · 31 Aug – 27 Sep</div>
@@ -567,20 +335,18 @@ body {
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════ KICKOFF DAY -->
 <div class="kickoff-banner">
   <h3>⚡ Kickoff Day — Saturday 1 Aug 2026</h3>
-  <p>The program officially launches Saturday 1 August. This is not a training day — it is your <strong>assessment and orientation session</strong>. Complete the following before Week 1 begins on Monday 3 August.</p>
+  <p>The program officially launches Saturday 1 August. This is not a training day — it is your <strong>assessment and orientation session</strong>. Complete the following before Week 1 begins on Tuesday 4 August.</p>
   <ul class="kickoff-list">
     <li>Morning weigh-in (fasted). Record weight, take progress photos (front/side/back). Re-scan BIA if possible.</li>
     <li>Test 1RM or estimated 1RM for Squat, Bench, Deadlift, and max bodyweight pull-ups. Log all numbers.</li>
     <li>Time yourself on 10 pull-ups + 20 push-ups + 20 air squats + 400m run. This is your baseline conditioning score.</li>
     <li>Set up nutrition tracking. Calculate TDEE at new bodyweight (~72 kg). Training day surplus target: +250 kcal.</li>
-    <li>Read the entire 12-week program. Know Phase 2A before Monday. Prepare your mind. The Dark Knight does not improvise.</li>
+    <li>Read the entire 12-week program. Know Phase 2A before Tuesday. Prepare your mind. The Dark Knight does not improvise.</li>
   </ul>
 </div>
 
-<!-- ══════════════════════════════════════════════════ WEEK NAV -->
 <div class="week-nav">
   <span class="phase-sep">2A</span>
   <button class="wbtn active" onclick="showWeek(1)">W01</button>
@@ -604,11 +370,11 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 01 · Phase 2A · 3 Aug – 9 Aug 2026</div>
     <div class="week-name">IGNITION — <span style="color:var(--gold)">BUILD BEGINS</span></div>
-    <div class="week-theme">Push / Pull / Legs · Hypertrophy Foundation</div>
-    <div class="week-focus">Phase 1 stripped the fat. Now we build the Batman. This week establishes the PPL hypertrophy template. <strong>Volume is higher than anything in Phase 1. Rest periods are controlled — 90 sec on isolation, 3 min on compounds.</strong> Eat above maintenance on training days. Every rep is structural investment.</div>
+    <div class="week-theme">Tue Push · Wed Pull/Legs · Thu Cardio · Sat Combat · Sun Pull/Legs II</div>
+    <div class="week-focus">Phase 1 stripped the fat. Now we build the Batman. This week establishes the new 4-day training split. <strong>Volume is higher than anything in Phase 1. Thursday is cardio-only — no lifting.</strong> Eat above maintenance on training days. Every rep is structural investment.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,450 kcal (+250 surplus)</span></div>
-      <div class="macro-chip"><strong>Rest Days:</strong> <span>~2,100 kcal (maintenance)</span></div>
+      <div class="macro-chip"><strong>Rest/Cardio Days:</strong> <span>~2,100 kcal (maintenance)</span></div>
       <div class="macro-chip"><strong>Protein:</strong> <span>190–200g daily</span></div>
       <div class="macro-chip"><strong>Carbs:</strong> <span>220g training / 160g rest</span></div>
       <div class="macro-chip"><strong>Fat:</strong> <span>70g daily</span></div>
@@ -616,24 +382,19 @@ body {
   </div>
   <div class="days-wrap">
 
-    <!-- MON -->
-    <div class="day-card">
+    <div class="day-card rest-card">
       <div class="day-hdr">
-        <div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">3 Aug 2026</div></div>
-        <div class="day-badge badge-recovery">Active Recovery</div>
+        <div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">3 Aug 2026</div></div>
+        <div class="day-badge badge-rest">Full Rest</div>
       </div>
       <div class="day-body">
-        <div class="day-desc">Low-impact recovery. Zone 2 only. This is the transition day from Phase 1 — let the body understand the new stimulus is coming.</div>
-        <div class="circuit-block green-border">
-          <div class="circuit-title">Morning Movement Protocol</div>
-          <div class="circuit-item">40-min Zone 2 walk or easy jog (120–135 bpm) — fasted preferred</div>
-          <div class="circuit-item">20-min mobility: thoracic rotation, hip flexor stretching, shoulder CARs, ankle dorsiflexion</div>
-          <div class="circuit-item">Foam roll: thoracic spine, lats, quads, IT band — 30 sec each</div>
+        <div class="rest-grid-inner">
+          <div class="rest-item"><h4>Transition Day</h4><p>This is the first full rest day of Phase 2. Let the body settle from Phase 1 before Tuesday's push session begins the new program.</p></div>
+          <div class="rest-item"><h4>Prep</h4><p>Review Tuesday's lifts. Know your loads. Meal prep if not already done. Sleep 8–9 hours.</p></div>
         </div>
       </div>
     </div>
 
-    <!-- TUE -->
     <div class="day-card gold-border">
       <div class="day-hdr">
         <div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">4 Aug 2026</div></div>
@@ -660,45 +421,24 @@ body {
       </div>
     </div>
 
-    <!-- WED -->
     <div class="day-card gold-border">
       <div class="day-hdr">
         <div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">5 Aug 2026</div></div>
-        <div class="day-badge badge-upper">Pull Day — Back / Biceps / Rear Delts</div>
+        <div class="day-badge badge-lower">Pull / Legs Day — Back / Biceps / Legs</div>
       </div>
       <div class="day-body">
-        <div class="day-desc">The back is the Batman physique. Wide lats, thick traps, capped rear delts — this is what the cape hangs from. <strong>Pull-ups anchor every back session in this program.</strong> Every rep on every pull movement: initiate with the lat, not the arm.</div>
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Weighted Wide-Grip Pull-Up</div><div class="ex-note">Dead hang start — full ROM — chest to bar</div></td><td class="ex-sets">5 × 5</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Barbell Pendlay Row</div><div class="ex-note">Bar to belly — controlled eccentric — no hip drive</div></td><td class="ex-sets">4 × 6</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Seated Cable Row (wide grip)</div><div class="ex-note">Elbows flared — target upper back / rhomboids</div></td><td class="ex-sets">3 × 12</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Single-Arm DB Row</div><div class="ex-note">Superset A — heavy, row to hip</div></td><td class="ex-sets">3 × 12/side</td><td class="ex-rest">0</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Chest-Supported DB Rear Delt Fly</div><div class="ex-note">Superset A — pinch scapula</div></td><td class="ex-sets">3 × 15</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Lat Pulldown</div><div class="ex-note">Best lat isolation — keep arms straight throughout</div></td><td class="ex-sets">3 × 15</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name"><span class="ss blue">B</span>Incline DB Curl</div><div class="ex-note">Superset B — full stretch on bicep</div></td><td class="ex-sets">3 × 12</td><td class="ex-rest">0</td></tr>
-          <tr><td><div class="ex-name"><span class="ss blue">B</span>Hammer Curl</div><div class="ex-note">Superset B — brachialis + forearm</div></td><td class="ex-sets">3 × 12</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <!-- THU -->
-    <div class="day-card gold-border">
-      <div class="day-hdr">
-        <div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">6 Aug 2026</div></div>
-        <div class="day-badge badge-lower">Legs Day — Squat / Posterior Chain</div>
-      </div>
-      <div class="day-body">
-        <div class="day-desc">Batman doesn't skip legs. A powerful lower body is the engine room — it drives every athletic movement, supports the spine under heavy loads, and contributes to the lean, symmetrical physique. <strong>Squat is king. Deadlift is law.</strong></div>
+        <div class="day-desc">The back is the Batman physique. Wide lats, thick traps, capped rear delts — this is what the cape hangs from. <strong>Pull-ups anchor every back session in this program.</strong> Legs are folded into this session. Every rep on every pull movement: initiate with the lat, not the arm.</div>
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Weighted Wide-Grip Pull-Up</div><div class="ex-note">Dead hang start — full ROM — chest to bar</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+10 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Barbell Pendlay Row</div><div class="ex-note">Bar to belly — controlled eccentric — no hip drive</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">80 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Back Squat</div><div class="ex-note">3 warm-ups | 4-sec eccentric | 15° toe flare | knees out</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">90 kg (75%)</td><td class="ex-rest">3–4 min</td></tr>
           <tr><td><div class="ex-name">Romanian Deadlift</div><div class="ex-note">Hip hinge — feel hamstrings load at bottom</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">90 kg</td><td class="ex-rest">2–3 min</td></tr>
-          <tr><td><div class="ex-name">Bulgarian Split Squat</div><div class="ex-note">Rear foot elevated 12" — pause at bottom</div></td><td class="ex-sets">3 × 10/leg</td><td class="ex-load">16 kg DBs</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Leg Curl (lying)</div><div class="ex-note">Superset A — 3-sec eccentric</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">0</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Leg Extension</div><div class="ex-note">Superset A — full contraction at top</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name"><span class="ss">A</span>Single-Arm DB Row</div><div class="ex-note">Superset A — heavy, row to hip</div></td><td class="ex-sets">3 × 12/side</td><td class="ex-load">Heavy DB</td><td class="ex-rest">0</td></tr>
+          <tr><td><div class="ex-name"><span class="ss">A</span>Chest-Supported DB Rear Delt Fly</div><div class="ex-note">Superset A — pinch scapula</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">9 kg DBs</td><td class="ex-rest">90 sec</td></tr>
           <tr><td><div class="ex-name">Barbell Hip Thrust</div><div class="ex-note">Drive hips high — squeeze glutes at top for 1 sec</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">80 kg</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Standing Calf Raise</div><div class="ex-note">Full ROM — pause at stretch</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Heavy</td><td class="ex-rest">60 sec</td></tr>
+          <tr><td><div class="ex-name"><span class="ss blue">B</span>Incline DB Curl</div><div class="ex-note">Superset B — full stretch on bicep</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">12 kg DBs</td><td class="ex-rest">0</td></tr>
+          <tr><td><div class="ex-name"><span class="ss blue">B</span>Hammer Curl</div><div class="ex-note">Superset B — brachialis + forearm</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">12 kg DBs</td><td class="ex-rest">90 sec</td></tr>
           <tr><td><div class="ex-name">Ab Rollout + Dragon Flag</div><div class="ex-note">5 rollouts + 5 dragon flags = 1 set</div></td><td class="ex-sets">4 sets</td><td class="ex-load">BW</td><td class="ex-rest">90 sec</td></tr>
         </table>
         <div class="circuit-block gold">
@@ -708,7 +448,23 @@ body {
       </div>
     </div>
 
-    <!-- FRI -->
+    <div class="day-card blue-border">
+      <div class="day-hdr">
+        <div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">6 Aug 2026</div></div>
+        <div class="day-badge badge-cardio">Cardio Only — Zero Lifting</div>
+      </div>
+      <div class="day-body">
+        <div class="day-desc">Thursday is reserved purely for cardiovascular conditioning. <strong>No barbells, no dumbbells, no resistance training.</strong> This protects recovery between the week's lifting sessions while building the aerobic base that keeps body fat in check during the lean bulk.</div>
+        <div class="circuit-block blue">
+          <div class="circuit-title">Thursday Cardio Protocol</div>
+          <div class="circuit-item">45-min Zone 2 run, cycle, swim, or row (120–140 bpm) — fasted preferred</div>
+          <div class="circuit-item">10-min mobility flow: hip flexors, thoracic rotation, shoulder CARs</div>
+          <div class="circuit-item">Optional: 15-min incline treadmill walk (10% incline) if extra conditioning is wanted</div>
+          <div class="circuit-item">This is recovery cardio, not a test. Keep the effort controlled and aerobic.</div>
+        </div>
+      </div>
+    </div>
+
     <div class="day-card rest-card">
       <div class="day-hdr">
         <div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">7 Aug 2026</div></div>
@@ -716,22 +472,21 @@ body {
       </div>
       <div class="day-body">
         <div class="rest-grid-inner">
-          <div class="rest-item"><h4>Sleep</h4><p>9 hours. Growth hormone peaks in deep sleep. This is where the muscle from Tue–Thu is actually built. Non-negotiable.</p></div>
-          <div class="rest-item"><h4>Nutrition</h4><p>Maintenance calories today. No surplus — you didn't train. Keep protein at 190–200g. Cut carbs to 150–160g.</p></div>
+          <div class="rest-item"><h4>Sleep</h4><p>9 hours. Growth hormone peaks in deep sleep. This is where the muscle from earlier in the week is actually built. Non-negotiable.</p></div>
+          <div class="rest-item"><h4>Nutrition</h4><p>Maintenance calories today. No surplus. Keep protein at 190–200g. Cut carbs to 150–160g.</p></div>
           <div class="rest-item"><h4>Recovery Tools</h4><p>Foam roll if sore. Cold shower (3 min cold). Magnesium glycinate 400mg before sleep. Omega-3 3g with dinner.</p></div>
-          <div class="rest-item"><h4>Mental Prep</h4><p>Saturday is a full upper session. Review the program. Prepare your lifts. The Dark Knight plans his operations.</p></div>
+          <div class="rest-item"><h4>Mental Prep</h4><p>Saturday is the first Combat Circuit session. Review the program. The Dark Knight plans his operations.</p></div>
         </div>
       </div>
     </div>
 
-    <!-- SAT -->
     <div class="day-card gold-border">
       <div class="day-hdr">
         <div class="day-name-wrap"><div class="day-name gold">SATURDAY</div><div class="day-date">8 Aug 2026</div></div>
         <div class="day-badge badge-upper">Upper Body — Strength Focus + Combat Conditioning</div>
       </div>
       <div class="day-body">
-        <div class="day-desc">Saturday's upper session goes heavier on the big compounds, then finishes with a <strong>Logan Hood-style conditioning circuit</strong> — the first taste of the Batman conditioning methodology that becomes the cornerstone of Phase 2C.</div>
+        <div class="day-desc">Saturday's session goes heavier on the big compounds, then finishes with a <strong>Logan Hood-style conditioning circuit</strong> — the first taste of the Batman conditioning methodology that becomes the cornerstone of Phase 2C.</div>
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Weighted Pull-Up</div><div class="ex-note">Chest to bar — dead hang — full lockout</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+12.5 kg</td><td class="ex-rest">3 min</td></tr>
@@ -750,20 +505,25 @@ body {
       </div>
     </div>
 
-    <!-- SUN -->
-    <div class="day-card">
+    <div class="day-card gold-border">
       <div class="day-hdr">
-        <div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">9 Aug 2026</div></div>
-        <div class="day-badge badge-recovery">Active Recovery + Zone 2</div>
+        <div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">9 Aug 2026</div></div>
+        <div class="day-badge badge-lower">Pull / Legs II — Volume Day</div>
       </div>
       <div class="day-body">
-        <div class="day-desc">Long aerobic session. Zone 2 fat-burning cardio to maintain the leanness built in Phase 1 while in the lean bulk. Fasted is ideal.</div>
-        <div class="circuit-block green-border">
-          <div class="circuit-title">Sunday Protocol</div>
-          <div class="circuit-item">60-min Zone 2 outdoor: walk/jog/cycle at 120–140 bpm</div>
-          <div class="circuit-item">15-min mobility sequence: Pigeon pose, couch stretch, thoracic rotation, lat stretch, hip 90-90</div>
-          <div class="circuit-item">Meal prep Sunday: cook 5 days of chicken/rice/veg. Discipline in the kitchen is discipline in the gym.</div>
-        </div>
+        <div class="day-desc">A second pull/legs session to complete the week's volume target. Slightly lighter than Wednesday — this is about accumulating quality reps, not setting PRs.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Lat Pulldown / Assisted Pull-Up</div><div class="ex-note">Lighter pulling volume than Wednesday</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Seated Cable Row</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Front Squat or Goblet Squat</div><div class="ex-note">Lighter leg volume — quad emphasis</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Leg Curl (lying or seated)</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Straight-Arm Pulldown</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Walking Lunge</div></td><td class="ex-sets">3 × 12/leg</td><td class="ex-load">Light DB</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl (any variation)</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Plank + Side Plank Circuit</div></td><td class="ex-sets">3 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+        </table>
+        <div class="circuit-block green-border"><div class="circuit-title">Post-Workout</div><div class="circuit-item">20-min Zone 2 walk. Week 1 complete.</div></div>
       </div>
     </div>
   </div>
@@ -772,7 +532,7 @@ body {
     <div class="nutr-title">Week 1 Nutrition — The Lean Bulk Begins</div>
     <div class="nutr-grid">
       <div class="nutr-cell"><div class="nutr-label">Training Day kcal</div><div class="nutr-val">2,450</div><div class="nutr-sub">+250 surplus</div></div>
-      <div class="nutr-cell"><div class="nutr-label">Rest Day kcal</div><div class="nutr-val">2,100</div><div class="nutr-sub">maintenance</div></div>
+      <div class="nutr-cell"><div class="nutr-label">Rest/Cardio Day kcal</div><div class="nutr-val">2,100</div><div class="nutr-sub">maintenance</div></div>
       <div class="nutr-cell"><div class="nutr-label">Protein</div><div class="nutr-val">200g</div><div class="nutr-sub">2.8g/kg at 72kg</div></div>
       <div class="nutr-cell"><div class="nutr-label">Carbs (training)</div><div class="nutr-val">220g</div><div class="nutr-sub">prioritise pre/post workout</div></div>
       <div class="nutr-cell"><div class="nutr-label">Fat</div><div class="nutr-val">70g</div><div class="nutr-sub">olive oil, avocado, nuts</div></div>
@@ -791,7 +551,7 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 02 · Phase 2A · 10 Aug – 16 Aug 2026</div>
     <div class="week-name">LOAD PROGRESSION — <span style="color:var(--gold)">ADD WEIGHT</span></div>
-    <div class="week-theme">Push / Pull / Legs · +2.5–5 kg on all compound lifts</div>
+    <div class="week-theme">Tue Push · Wed Pull/Legs · Thu Cardio · Sat Combat · Sun Pull/Legs II</div>
     <div class="week-focus">All compound lifts progress by 2.5–5 kg from Week 1. Volume holds. <strong>Pull-up load increases to BW+15 kg.</strong> Saturday conditioning circuit adds a 4th round. The body is adapting — keep ahead of it. Log everything.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,500 kcal</span></div>
@@ -800,7 +560,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">10 Aug 2026</div></div><div class="day-badge badge-recovery">Active Recovery</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2 + 20-min full-body mobility. Add 10-min cold shower protocol for recovery.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">10 Aug 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Recovery</h4><p>Complete rest. Recover from Sunday's pull/legs session.</p></div><div class="rest-item"><h4>Prep</h4><p>Review Tuesday's progressive loads.</p></div></div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">11 Aug 2026</div></div><div class="day-badge badge-upper">Push Day — Load Increase</div></div>
@@ -819,35 +579,28 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">12 Aug 2026</div></div><div class="day-badge badge-upper">Pull Day — Back Width Priority</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">12 Aug 2026</div></div><div class="day-badge badge-lower">Pull / Legs — Load Increase</div></div>
       <div class="day-body">
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load / Note</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+15 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Pendlay Row</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">82.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Seated Cable Row (wide grip)</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">92.5 kg (77%)</td><td class="ex-rest">3–4 min</td></tr>
+          <tr><td><div class="ex-name">Romanian Deadlift</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">92.5 kg</td><td class="ex-rest">2–3 min</td></tr>
           <tr><td><div class="ex-name"><span class="ss">A</span>Single-Arm DB Row</div></td><td class="ex-sets">3 × 12/side</td><td class="ex-load">+2 kg DBs</td><td class="ex-rest">0</td></tr>
           <tr><td><div class="ex-name"><span class="ss">A</span>Chest-Supported Rear Delt Fly</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Same</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Lat Pulldown</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">82.5 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name"><span class="ss blue">B</span>Incline DB Curl + Hammer Curl</div><div class="ex-note">Superset B</div></td><td class="ex-sets">3 × 12/12</td><td class="ex-load">Same</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Ab Circuit: Rollout + Leg Raise + Plank</div></td><td class="ex-sets">3 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
+        <div class="circuit-block gold"><div class="circuit-title">Post-Workout: 20-min incline walk</div><div class="circuit-item">10% incline — mandatory to manage body composition during lean bulk</div></div>
       </div>
     </div>
 
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">13 Aug 2026</div></div><div class="day-badge badge-lower">Legs — Deadlift + Volume</div></div>
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">13 Aug 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
       <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Deadlift</div><div class="ex-note">Added this week — primary mover for total body mass</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">115 kg (82%)</td><td class="ex-rest">4 min</td></tr>
-          <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">92.5 kg (77%)</td><td class="ex-rest">3–4 min</td></tr>
-          <tr><td><div class="ex-name">Romanian Deadlift</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">92.5 kg</td><td class="ex-rest">2–3 min</td></tr>
-          <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">3 × 10/leg</td><td class="ex-load">18 kg DBs</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Leg Curl + Leg Extension</div><div class="ex-note">Superset A</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">82.5 kg</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Ab Circuit: Rollout + Leg Raise + Plank</div></td><td class="ex-sets">3 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
-        </table>
-        <div class="circuit-block gold"><div class="circuit-title">Post-Legs: 20-min incline walk</div><div class="circuit-item">10% incline — mandatory every leg day to manage body composition during lean bulk</div></div>
+        <div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">50-min Zone 2 (120–140 bpm). Add 10-min cold shower protocol for recovery post-session.</div><div class="circuit-item">No lifting. This is purely aerobic conditioning.</div></div>
       </div>
     </div>
 
@@ -868,7 +621,23 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">16 Aug 2026</div></div><div class="day-badge badge-recovery">Zone 2 + Meal Prep</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">65-min Zone 2 outdoor. Keep heart rate 120–140 bpm.</div><div class="circuit-item">Meal prep for the week. Weigh yourself and take notes. The lean bulk should add 0.3–0.5 kg this week.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">16 Aug 2026</div></div><div class="day-badge badge-lower">Pull / Legs II — Volume Day</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Lat Pulldown / Assisted Pull-Up</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Seated Cable Row</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Front Squat or Goblet Squat</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">+2 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Straight-Arm Pulldown</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Walking Lunge</div></td><td class="ex-sets">3 × 12/leg</td><td class="ex-load">+2 kg DB</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Plank + Side Plank Circuit</div></td><td class="ex-sets">3 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+        </table>
+        <div class="circuit-block green-border"><div class="circuit-title">Post-Workout</div><div class="circuit-item">20-min Zone 2 walk. Weekly weigh-in: target +0.3–0.5 kg lean mass.</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -877,7 +646,7 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 03 · Phase 2A · 17 Aug – 23 Aug 2026</div>
     <div class="week-name">VOLUME PEAK — <span style="color:var(--gold)">PHASE 2A CLIMAX</span></div>
-    <div class="week-theme">Push / Pull / Legs · Highest Volume of Phase 2A</div>
+    <div class="week-theme">Tue Push · Wed Pull/Legs · Thu Cardio · Sat Combat · Sun Pull/Legs II</div>
     <div class="week-focus">This is the hardest week of Phase 2A. Volume peaks — an extra set on each main compound. Pull-up load increases. <strong>Saturday introduces medicine ball work and explosive push-ups</strong> as a preview of Phase 2B. The muscle soreness this week is construction noise — the building is going up.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,550 kcal</span></div>
@@ -886,7 +655,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">17 Aug 2026</div></div><div class="day-badge badge-recovery">Active Recovery</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. Full-body yoga flow or mobility work 20 min. Focus on hip flexors — they're taking a beating from squats and split squats.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">17 Aug 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Recovery</h4><p>Full rest. Recover from Sunday's pull/legs session before peak volume week.</p></div></div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">18 Aug 2026</div></div><div class="day-badge badge-upper">Push — Volume Peak (5 sets bench)</div></div>
@@ -906,34 +675,27 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">19 Aug 2026</div></div><div class="day-badge badge-upper">Pull — 5-Set Pull-Up Week</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">19 Aug 2026</div></div><div class="day-badge badge-lower">Pull / Legs — 6-Set Pull-Up Week</div></div>
       <div class="day-body">
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Weighted Pull-Up</div><div class="ex-note">6 sets this week — peak lat volume</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+15 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Pendlay Row</div></td><td class="ex-sets">5 × 6</td><td class="ex-load">85 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">T-Bar Row</div><div class="ex-note">Replaces cable row this week — thickness builder</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Single-Arm DB Row</div></td><td class="ex-sets">3 × 12/side</td><td class="ex-load">Heavy</td><td class="ex-rest">0</td></tr>
+          <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">95 kg (79%)</td><td class="ex-rest">3–4 min</td></tr>
+          <tr><td><div class="ex-name">Romanian Deadlift</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">95 kg</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">T-Bar Row</div><div class="ex-note">Replaces single-arm row this week — thickness builder</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name"><span class="ss">A</span>Chest-Supported Rear Delt Fly</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">+1 set</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Lat Pulldown</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">87.5 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Myo-Rep Bicep Curl</div><div class="ex-note">10 reps, 5-sec, 3 reps, 5-sec, 3 reps × 3 rounds</div></td><td class="ex-sets">3 × myo</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Calf Raise + Ab Roller superset</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">Heavy/BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
       </div>
     </div>
 
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">20 Aug 2026</div></div><div class="day-badge badge-lower">Legs — Peak Volume with Deadlift 4×5</div></div>
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">20 Aug 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
       <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">117.5 kg (84%)</td><td class="ex-rest">4 min</td></tr>
-          <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">95 kg (79%)</td><td class="ex-rest">3–4 min</td></tr>
-          <tr><td><div class="ex-name">Romanian Deadlift</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">95 kg</td><td class="ex-rest">2–3 min</td></tr>
-          <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">4 × 10/leg</td><td class="ex-load">20 kg DBs</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Leg Curl + Leg Extension</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">4 × 12</td><td class="ex-load">87.5 kg</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Calf Raise + Ab Roller superset</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">Heavy/BW</td><td class="ex-rest">60 sec</td></tr>
-        </table>
+        <div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">50-min Zone 2. Full-body mobility 20 min after — focus on hip flexors, taking a beating from squats and split squats.</div></div>
       </div>
     </div>
 
@@ -956,7 +718,22 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">23 Aug 2026</div></div><div class="day-badge badge-recovery">Zone 2 + Recovery</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">70-min Zone 2. Longest aerobic session so far. Outdoor preferred.</div><div class="circuit-item">Weekly weigh-in. Target: +0.3–0.5 kg lean mass. Anything more — audit the food.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">23 Aug 2026</div></div><div class="day-badge badge-lower">Pull / Legs II — Peak Volume</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Lat Pulldown / Assisted Pull-Up</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">+2.5 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Seated Cable Row</div></td><td class="ex-sets">5 × 12</td><td class="ex-load">+1 set this week</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Front Squat or Goblet Squat</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">+1 set</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Straight-Arm Pulldown</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Walking Lunge</div></td><td class="ex-sets">3 × 12/leg</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Plank + Side Plank Circuit</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -973,9 +750,9 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">24 Aug 2026</div></div><div class="day-badge badge-recovery">Active Recovery</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Deload Recovery</div><div class="circuit-item">30-min easy walk. Full-body mobility 30 min. No intensity — this is deliberate rest.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">24 Aug 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Deload Begins</h4><p>Full rest. The deload starts now — let the CNS and muscles fully recover from 3 weeks of volume.</p></div></div></div></div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">TUESDAY</div><div class="day-date">25 Aug 2026</div></div><div class="day-badge badge-upper">Push Deload — 60% Volume</div></div><div class="day-body">
+    <div class="day-card gold-border"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">25 Aug 2026</div></div><div class="day-badge badge-upper">Push Deload — 60% Volume</div></div><div class="day-body">
       <table class="ex-table">
         <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
         <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">80 kg</td><td class="ex-rest">3 min</td></tr>
@@ -985,27 +762,26 @@ body {
       </table>
     </div></div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">WEDNESDAY</div><div class="day-date">26 Aug 2026</div></div><div class="day-badge badge-upper">Pull Deload</div></div><div class="day-body">
+    <div class="day-card gold-border"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">26 Aug 2026</div></div><div class="day-badge badge-lower">Pull / Legs Deload</div></div><div class="day-body">
       <table class="ex-table">
         <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
         <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">BW+15 kg</td><td class="ex-rest">3 min</td></tr>
         <tr><td><div class="ex-name">Barbell Row</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">Same</td><td class="ex-rest">3 min</td></tr>
-        <tr><td><div class="ex-name">Cable Row + Straight-Arm Pulldown</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
-        <tr><td><div class="ex-name">Curls</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
-      </table>
-    </div></div>
-
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">THURSDAY</div><div class="day-date">27 Aug 2026</div></div><div class="day-badge badge-lower">Legs Deload</div></div><div class="day-body">
-      <table class="ex-table">
-        <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-        <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">2 × 4</td><td class="ex-load">115 kg</td><td class="ex-rest">4 min</td></tr>
         <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">90 kg</td><td class="ex-rest">3–4 min</td></tr>
         <tr><td><div class="ex-name">Romanian DL + Hip Thrust</div></td><td class="ex-sets">2 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Curls</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
         <tr><td><div class="ex-name">Ab Rollout</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
       </table>
     </div></div>
 
-    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">28 Aug 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Phase 2A Complete</h4><p>4 weeks of hypertrophy work done. You should be 1.5–2 kg heavier than Aug 1, with body fat at or below 12–13%. The scaffolding is up. Phase 2B builds on it with power and explosiveness.</p></div><div class="rest-item"><h4>Phase 2B Preview</h4><p>Monday begins Week 5. Hang cleans, power snatches, box jumps, and battle ropes arrive. The physique stops looking built and starts looking <em>dangerous</em>.</p></div></div></div></div>
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">27 Aug 2026</div></div><div class="day-badge badge-cardio">Cardio Only — Light</div></div>
+      <div class="day-body">
+        <div class="circuit-block blue"><div class="circuit-title">Deload Cardio</div><div class="circuit-item">30-min easy Zone 2 walk. Keep it light this week — the deload applies to cardio intensity too.</div></div>
+      </div>
+    </div>
+
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">28 Aug 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Phase 2A Nearly Complete</h4><p>4 weeks of hypertrophy work almost done. You should be 1.5–2 kg heavier than Aug 1, with body fat at or below 12–13%. The scaffolding is up.</p></div><div class="rest-item"><h4>Phase 2B Preview</h4><p>Tuesday begins Week 5. Hang cleans, push press, box jumps, and battle ropes arrive. The physique stops looking built and starts looking <em>dangerous</em>.</p></div></div></div></div>
 
     <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SATURDAY</div><div class="day-date">29 Aug 2026</div></div><div class="day-badge badge-upper">Upper Light + Circuit Assessment</div></div><div class="day-body">
       <table class="ex-table">
@@ -1016,7 +792,18 @@ body {
       <div class="circuit-block red"><div class="circuit-title">Circuit Assessment — Re-test Week 1 Baseline</div><div class="circuit-item">Re-run the Week 1 circuit time: 10 pull-ups + 15 push-ups + 20 air squats + 10 dips — 3 rounds, 90-sec rest</div><div class="circuit-item">Compare to Week 1 time. You should be faster. This is your Phase 2A performance gain made visible.</div></div>
     </div></div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">30 Aug 2026</div></div><div class="day-badge badge-recovery">Rest + Prep</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">60-min easy Zone 2. Meal prep for Week 5. Read Phase 2B programming tonight. Phase 2B begins Monday.</div></div></div></div>
+    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">30 Aug 2026</div></div><div class="day-badge badge-lower">Pull / Legs II Deload</div></div><div class="day-body">
+      <table class="ex-table">
+        <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+        <tr><td><div class="ex-name">Lat Pulldown</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Seated Cable Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Goblet Squat</div></td><td class="ex-sets">2 × 10</td><td class="ex-load">Light</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">2 × 15</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
+        <tr><td><div class="ex-name">Curls</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
+        <tr><td><div class="ex-name">Ab Rollout</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+      </table>
+      <div class="circuit-block green-border"><div class="circuit-title">Phase 2B Prep</div><div class="circuit-item">Meal prep for Week 5. Read Phase 2B programming tonight. Phase 2B begins Tuesday.</div></div>
+    </div></div>
   </div>
 </div>
 
@@ -1025,7 +812,7 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 05 · Phase 2B Opens · 31 Aug – 6 Sep 2026</div>
     <div class="week-name">POWER IGNITION — <span style="color:#cc5533">THE DANGEROUS BODY</span></div>
-    <div class="week-theme">Explosive Power + Heavy Strength + Combat Conditioning</div>
+    <div class="week-theme">Tue Power/Push · Wed Pull/Legs Power · Thu Cardio · Sat Combat · Sun Pull/Legs II</div>
     <div class="week-focus">Phase 2B changes the stimulus entirely. <strong>Olympic lift variations (hang clean, push press) replace isolation accessories. Plyometric work is introduced. Box jumps, medicine ball slams, battle ropes.</strong> The nervous system is now being trained, not just the muscle. The physique you've built starts to move differently. This is where Batman's athleticism develops.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,500 kcal</span></div>
@@ -1034,7 +821,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">31 Aug 2026</div></div><div class="day-badge badge-recovery">Active Recovery</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. Add 10 min of dynamic warm-up specific to power work: jump rope, hip circles, thoracic rotations, medicine ball light tosses.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">31 Aug 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Phase 2B Eve</h4><p>Full rest before the power block begins. Sleep well — tomorrow introduces new movement patterns that demand a fresh nervous system.</p></div></div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">1 Sep 2026</div></div><div class="day-badge badge-power">Power Upper — Hang Clean + Push Press + Strength</div></div>
@@ -1045,7 +832,6 @@ body {
           <tr><td><div class="ex-name">Hang Power Clean</div><div class="ex-note">Teach the movement first — bar from hip hinge, explosive shrug, catch in quarter squat</div></td><td class="ex-sets">5 × 4</td><td class="ex-load">50–60 kg (technique)</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Push Press</div><div class="ex-note">Dip and drive from legs — explosive overhead — control the descent</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">65 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Bench Press</div><div class="ex-note">Strength maintenance — no eccentric emphasis today, explosive concentric</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">82.5 kg (82.5%)</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+17.5 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Medicine Ball Slam</div><div class="ex-note">Full body — overhead to slam — explosive absorption</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">8 kg ball</td><td class="ex-rest">60 sec</td></tr>
           <tr><td><div class="ex-name"><span class="ss">A</span>Ring Dip (weighted) + Plyo Push-Up</div><div class="ex-note">Strength + power superset</div></td><td class="ex-sets">3 × 6/8</td><td class="ex-load">BW+10 kg / BW</td><td class="ex-rest">2 min</td></tr>
         </table>
@@ -1054,33 +840,27 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">2 Sep 2026</div></div><div class="day-badge badge-upper">Pull — Heavy + Speed</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">2 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs — Power Clean + Heavy</div></div>
       <div class="day-body">
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Weighted Pull-Up</div><div class="ex-note">Explosive concentric — pull as fast as possible while weighted</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+17.5 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Pendlay Row</div><div class="ex-note">Explosive — bar bounces off floor, controlled catch</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">87.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Single-Arm DB Snatch</div><div class="ex-note">Power movement — hip drive to overhead in one fluid motion</div></td><td class="ex-sets">3 × 6/arm</td><td class="ex-load">24 kg DB</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Seated Cable Row</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Rear Delt Fly + Face Pull</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Pulldown</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">3 Sep 2026</div></div><div class="day-badge badge-lower">Legs — Power + Heavy</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Power Clean from Floor</div><div class="ex-note">Full Olympic movement — explosive — use appropriate load</div></td><td class="ex-sets">5 × 3</td><td class="ex-load">60–70 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Back Squat — Explosive Concentric</div><div class="ex-note">Lower controlled, drive up as fast as possible</div></td><td class="ex-sets">5 × 4</td><td class="ex-load">100 kg (83%)</td><td class="ex-rest">3–4 min</td></tr>
-          <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">122.5 kg (87.5%)</td><td class="ex-rest">4 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Snatch</div><div class="ex-note">Power movement — hip drive to overhead in one fluid motion</div></td><td class="ex-sets">3 × 6/arm</td><td class="ex-load">24 kg DB</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Box Jump</div><div class="ex-note">Step down — do not jump down — 60 cm box</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW</td><td class="ex-rest">90 sec</td></tr>
           <tr><td><div class="ex-name">Romanian DL</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">100 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">90 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Ab Circuit</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
+      </div>
+    </div>
+
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">3 Sep 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body">
+        <div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">45-min Zone 2. No lifting — let the explosive work from Tuesday/Wednesday fully recover before Saturday's combat circuit.</div></div>
       </div>
     </div>
 
@@ -1101,7 +881,22 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">6 Sep 2026</div></div><div class="day-badge badge-recovery">Zone 2 + Recovery</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">65-min Zone 2. Body fat check — still tracking toward ≤13%.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">6 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs II — Power Accessory</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Lat Pulldown / Assisted Pull-Up</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">3 × 6/arm</td><td class="ex-load">22 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Front Squat or Goblet Squat</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Moderate</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Box Jump (low — technique focus)</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">50 cm box</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Plank + Side Plank Circuit</div></td><td class="ex-sets">3 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+        </table>
+        <div class="circuit-block green-border"><div class="circuit-title">Post-Workout</div><div class="circuit-item">20-min Zone 2 walk. Body fat check — still tracking toward ≤13%.</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1110,7 +905,7 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 06 · Phase 2B · 7 Sep – 13 Sep 2026</div>
     <div class="week-name">LOAD ESCALATION — <span style="color:#cc5533">POWER PEAK</span></div>
-    <div class="week-theme">Olympic lifts load increases · Dark Knight Circuit adds load</div>
+    <div class="week-theme">Tue Power/Push · Wed Pull/Legs Power · Thu Cardio · Sat Combat · Sun Pull/Legs II</div>
     <div class="week-focus">Hang clean increases to 65–70 kg. Box jump height moves to 70 cm. <strong>Dark Knight Circuit: pull-ups go to BW+12.5 kg.</strong> Bench increases to 85 kg. Deadlift: 125 kg. Squat: 102.5 kg. The body is adapting to explosive power — it will start looking dramatically different from here. Saturday circuit rest drops to 45 sec.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,500 kcal</span></div>
@@ -1118,7 +913,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">7 Sep 2026</div></div><div class="day-badge badge-recovery">Active Recovery</div></div><div class="day-body"><div class="day-desc">40-min Zone 2. Dynamic mobility — emphasise shoulders and hips for power work this week.</div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">7 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="day-desc">Complete rest before this week's power escalation.</div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">8 Sep 2026</div></div><div class="day-badge badge-power">Power Upper — Load Increase</div></div>
@@ -1128,7 +923,6 @@ body {
           <tr><td><div class="ex-name">Hang Power Clean</div></td><td class="ex-sets">5 × 4</td><td class="ex-load">65 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Push Press</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">70 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">85 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+20 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Med Ball Slam + Plyo Push-Up</div></td><td class="ex-sets">4 × 10/8</td><td class="ex-load">8 kg / BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
         <div class="circuit-block blue"><div class="circuit-title">Battle Rope + Box Jump — 6 Rounds</div><div class="circuit-item">6 rounds: 20 sec battle rope → 6 box jumps (70 cm) → 50 sec rest</div></div>
@@ -1136,32 +930,26 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">9 Sep 2026</div></div><div class="day-badge badge-upper">Pull — Heavier + Single-Arm Snatch</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">9 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs — Heavier + Single-Arm Snatch</div></div>
       <div class="day-body">
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+20 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">90 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">3 × 6/arm</td><td class="ex-load">26 kg</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Rear Delt + Face Pull + Straight-Arm PD</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Bicep Curls (myo-rep)</div></td><td class="ex-sets">3 × myo</td><td class="ex-load">Moderate</td><td class="ex-rest">2 min</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">10 Sep 2026</div></div><div class="day-badge badge-lower">Legs — Power Clean + Heavy Squat + DL</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Power Clean</div></td><td class="ex-sets">5 × 3</td><td class="ex-load">70 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Back Squat (explosive)</div></td><td class="ex-sets">5 × 4</td><td class="ex-load">102.5 kg</td><td class="ex-rest">3–4 min</td></tr>
           <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 4</td><td class="ex-load">125 kg</td><td class="ex-rest">4 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">3 × 6/arm</td><td class="ex-load">26 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Box Jump (70 cm)</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">BW</td><td class="ex-rest">90 sec</td></tr>
           <tr><td><div class="ex-name">Romanian DL + Hip Thrust</div></td><td class="ex-sets">3 × 10/12</td><td class="ex-load">100 / 92.5 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Ab Circuit</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
       </div>
+    </div>
+
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">10 Sep 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body"><div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">50-min Zone 2. No lifting.</div></div></div>
     </div>
 
     <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">11 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Six Weeks In</h4><p>Mid-Phase 2 assessment. Target: 2–2.5 kg lean mass added since 1 Aug. Body fat ≤13%. If you're here — the machine is being forged exactly as planned.</p></div><div class="rest-item"><h4>Dark Knight Standard</h4><p>"It's not who I am underneath, but what I do that defines me." Your actions in the gym every day define the outcome. No shortcuts from here.</p></div></div></div></div>
@@ -1179,7 +967,21 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">13 Sep 2026</div></div><div class="day-badge badge-recovery">Zone 2</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">70-min Zone 2. Progress photos. Assess leanness. Adjust surplus if needed.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">13 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs II — Accessory Volume</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Lat Pulldown / Assisted Pull-Up</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Progressive</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">3 × 6/arm</td><td class="ex-load">24 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Front Squat or Goblet Squat</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Progressive</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Box Jump</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">60 cm box</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Plank + Side Plank Circuit</div></td><td class="ex-sets">3 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1187,7 +989,7 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 07 · Phase 2B · 14 Sep – 20 Sep 2026</div>
     <div class="week-name">MAXIMUM LOAD — <span style="color:#cc5533">NO MERCY</span></div>
-    <div class="week-theme">Peak Power Week · Heaviest lifts of Phase 2B</div>
+    <div class="week-theme">Tue Power/Push · Wed Pull/Legs Power · Thu Cardio · Sat Combat · Sun Pull/Legs II</div>
     <div class="week-focus">The heaviest week of Phase 2B. Bench: 87.5 kg. Deadlift: 127.5 kg. Squat: 105 kg. <strong>Dark Knight Circuit reaches peak load — pull-ups at BW+15 kg.</strong> You are 11 weeks into this program. The physique built in Phase 2A is now becoming explosive and athletic. Hold every standard. No regression.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,500 kcal</span></div>
@@ -1195,7 +997,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">14 Sep 2026</div></div><div class="day-badge badge-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">40-min Zone 2. This week demands it. Foam roll everything.</div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">14 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="day-desc">Complete rest. This week demands it.</div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">15 Sep 2026</div></div><div class="day-badge badge-power">Power Upper — Peak Loads</div></div>
@@ -1205,7 +1007,6 @@ body {
           <tr><td><div class="ex-name">Hang Power Clean</div></td><td class="ex-sets">5 × 3</td><td class="ex-load">70 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Push Press</div></td><td class="ex-sets">4 × 4</td><td class="ex-load">72.5 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">4 × 4</td><td class="ex-load">87.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">5 × 5</td><td class="ex-load">BW+20 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Med Ball Slam + Plyo Push-Up</div></td><td class="ex-sets">4 × 10/8</td><td class="ex-load">10 kg / BW</td><td class="ex-rest">60 sec</td></tr>
           <tr><td><div class="ex-name">Ring Dip (weighted)</div></td><td class="ex-sets">3 × 8</td><td class="ex-load">BW+12.5 kg</td><td class="ex-rest">2 min</td></tr>
         </table>
@@ -1214,33 +1015,27 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">16 Sep 2026</div></div><div class="day-badge badge-upper">Pull — 5×5 Weighted + Heavy Row</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">16 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs — Heaviest Week of Phase 2B</div></div>
       <div class="day-body">
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+20 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">92.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">4 × 5/arm</td><td class="ex-load">28 kg</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">T-Bar Row + Rear Delt Fly superset</div></td><td class="ex-sets">3 × 10/15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Pulldown + Hammer Curl</div></td><td class="ex-sets">3 × 15/12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">17 Sep 2026</div></div><div class="day-badge badge-lower">Legs — Heaviest Week of Phase 2B</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
           <tr><td><div class="ex-name">Power Clean</div></td><td class="ex-sets">5 × 3</td><td class="ex-load">72.5 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">4 × 4</td><td class="ex-load">105 kg (87.5%)</td><td class="ex-rest">3–4 min</td></tr>
           <tr><td><div class="ex-name">Deadlift</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">127.5 kg (91%)</td><td class="ex-rest">4–5 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">4 × 5/arm</td><td class="ex-load">28 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Bulgarian Split Squat</div></td><td class="ex-sets">3 × 8/leg</td><td class="ex-load">24 kg DBs</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Box Jump (75 cm)</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">BW</td><td class="ex-rest">90 sec</td></tr>
           <tr><td><div class="ex-name">Hip Thrust</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">95 kg</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Ab Circuit — Dragon Flag + Rollout</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
       </div>
+    </div>
+
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">17 Sep 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body"><div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">45-min Zone 2. Keep it controlled — Saturday's circuit is the heaviest of Phase 2B.</div></div></div>
     </div>
 
     <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">18 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Week 7 Status</h4><p>3 weeks from the end. You should feel different — not just stronger, but more explosive, more athletic. The power work is changing how you move. Trust it.</p></div><div class="rest-item"><h4>Saturday is a War</h4><p>The circuit tomorrow is the hardest version yet. Prepare. Sleep. Eat. The Dark Knight does not arrive unprepared.</p></div></div></div></div>
@@ -1258,7 +1053,21 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">20 Sep 2026</div></div><div class="day-badge badge-recovery">Zone 2 + Assessment</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">70-min Zone 2. Take progress photos. You are 11 weeks in. The transformation is happening. One week of peak intensity, then Phase 2C begins.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">20 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs II — Accessory Peak</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Lat Pulldown / Assisted Pull-Up</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Progressive</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Snatch</div></td><td class="ex-sets">4 × 5/arm</td><td class="ex-load">26 kg</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Front Squat or Goblet Squat</div></td><td class="ex-sets">4 × 10</td><td class="ex-load">Progressive</td><td class="ex-rest">2–3 min</td></tr>
+          <tr><td><div class="ex-name">Box Jump (75 cm)</div></td><td class="ex-sets">3 × 6</td><td class="ex-load">BW</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">3 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Plank + Side Plank Circuit</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1266,15 +1075,15 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 08 · Phase 2B Peak / Deload · 21 Sep – 27 Sep 2026</div>
     <div class="week-name">PEAK AND RESET — <span style="color:var(--blue-bright)">PHASE 2B CLOSES</span></div>
-    <div class="week-theme">Peak intensity Mon–Thu · Strategic deload Sat · Phase 2C preview</div>
-    <div class="week-focus">Peak loads on Tuesday and Thursday. <strong>Saturday is a calculated deload — reduced volume, maintained intensity.</strong> This resets the CNS before Phase 2C begins. By Sunday, you should be 3–3.5 kg heavier than Day 1 of Phase 2, with all strength numbers up and body fat still ≤13%. Phase 2C starts Monday Week 9.</div>
+    <div class="week-theme">Tue/Wed Peak Intensity · Thu Cardio · Sat Strategic Deload · Sun Light</div>
+    <div class="week-focus">Peak loads on Tuesday and Wednesday. <strong>Saturday is a calculated deload — reduced volume, maintained intensity.</strong> This resets the CNS before Phase 2C begins. By the end of the week, you should be 3–3.5 kg heavier than Day 1 of Phase 2, with all strength numbers up and body fat still ≤13%. Phase 2C starts Tuesday Week 9.</div>
     <div class="week-macros">
-      <div class="macro-chip"><strong>Mon–Thu:</strong> <span>~2,500 kcal peak</span></div>
-      <div class="macro-chip"><strong>Sat–Sun:</strong> <span>~2,150 kcal (deload calories)</span></div>
+      <div class="macro-chip"><strong>Tue/Wed:</strong> <span>~2,500 kcal peak</span></div>
+      <div class="macro-chip"><strong>Sat:</strong> <span>~2,150 kcal (deload calories)</span></div>
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">21 Sep 2026</div></div><div class="day-badge badge-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">40-min Zone 2. Prime the CNS with dynamic movement.</div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">21 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="day-desc">Complete rest before peak loads on Tuesday.</div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">22 Sep 2026</div></div><div class="day-badge badge-power">Peak Power Upper</div></div>
@@ -1284,7 +1093,6 @@ body {
           <tr><td><div class="ex-name">Hang Power Clean</div></td><td class="ex-sets">5 × 3</td><td class="ex-load">72.5 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Push Press</div></td><td class="ex-sets">4 × 3</td><td class="ex-load">75 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Barbell Bench Press</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">90 kg (90%)</td><td class="ex-rest">4 min</td></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">5 × 4</td><td class="ex-load">BW+22.5 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Med Ball Slam + Plyo Push-Up</div></td><td class="ex-sets">3 × 10/8</td><td class="ex-load">10 kg / BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
         <div class="circuit-block blue"><div class="circuit-title">Final Phase 2B Conditioning</div><div class="circuit-item">7 rounds: 20 sec battle rope → 6 box jumps (75 cm) → 45 sec rest. Maximum output on every rep.</div></div>
@@ -1292,33 +1100,28 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">23 Sep 2026</div></div><div class="day-badge badge-upper">Pull — Peak + Last Heavy Row</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">23 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs — Phase 2B Peak Squat + DL</div></div>
       <div class="day-body">
         <table class="ex-table">
           <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">6 × 4</td><td class="ex-load">BW+22.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Pendlay Row — Peak Load</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">95 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Single-Arm Snatch + T-Bar Row</div></td><td class="ex-sets">3 × 5/10</td><td class="ex-load">30 kg / Moderate</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Rear Delt + Straight-Arm PD + Curl</div></td><td class="ex-sets">3 × 15/15/12</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">24 Sep 2026</div></div><div class="day-badge badge-lower">Legs — Phase 2B Peak Squat + DL</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Weighted Pull-Up — Peak</div></td><td class="ex-sets">6 × 4</td><td class="ex-load">BW+22.5 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Pendlay Row — Peak</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">95 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Power Clean — Heaviest Phase 2B</div></td><td class="ex-sets">4 × 3</td><td class="ex-load">75 kg</td><td class="ex-rest">3 min</td></tr>
           <tr><td><div class="ex-name">Back Squat</div></td><td class="ex-sets">3 × 3</td><td class="ex-load">107.5 kg (89.5%)</td><td class="ex-rest">4 min</td></tr>
           <tr><td><div class="ex-name">Deadlift — Phase 2B Peak</div></td><td class="ex-sets">2 × 2</td><td class="ex-load">130 kg (92.8%)</td><td class="ex-rest">5 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm Snatch + T-Bar Row</div></td><td class="ex-sets">3 × 5/10</td><td class="ex-load">30 kg / Moderate</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Romanian DL + Hip Thrust</div></td><td class="ex-sets">3 × 10/12</td><td class="ex-load">Progressive</td><td class="ex-rest">2 min</td></tr>
           <tr><td><div class="ex-name">Ab Circuit — final Phase 2B</div></td><td class="ex-sets">4 rounds</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
         </table>
       </div>
     </div>
 
-    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">25 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Phase 2B Complete</h4><p>8 weeks into Phase 2. You've built a hypertrophy base and layered explosive power on top. Phase 2C is the culmination — the Batman conditioning circuits, the final reveal.</p></div><div class="rest-item"><h4>Assessment</h4><p>Take progress photos. Weigh in. Measure waist, chest, shoulders. Compare to Day 1. The numbers should confirm what the mirror is already showing.</p></div></div></div></div>
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">24 Sep 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body"><div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. Light and controlled — the week is heavy on intensity elsewhere.</div></div></div>
+    </div>
+
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">25 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Phase 2B Nearly Complete</h4><p>8 weeks into Phase 2. You've built a hypertrophy base and layered explosive power on top. Phase 2C is the culmination — the Batman conditioning circuits, the final reveal.</p></div><div class="rest-item"><h4>Assessment</h4><p>Take progress photos. Weigh in. Measure waist, chest, shoulders. Compare to Day 1. The numbers should confirm what the mirror is already showing.</p></div></div></div></div>
 
     <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SATURDAY</div><div class="day-date">26 Sep 2026</div></div><div class="day-badge badge-upper">Deload Upper + Circuit Re-test</div></div><div class="day-body">
       <table class="ex-table">
@@ -1327,10 +1130,20 @@ body {
         <tr><td><div class="ex-name">Push Press + Bent-Over Row</div></td><td class="ex-sets">3 × 5</td><td class="ex-load">Moderate</td><td class="ex-rest">3 min</td></tr>
         <tr><td><div class="ex-name">Accessory — light</div></td><td class="ex-sets">2 × 15</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
       </table>
-      <div class="circuit-block red"><div class="circuit-title">Circuit Re-test vs. Week 5 Baseline</div><div class="circuit-item">5 rounds: 8 pull-ups (BW+10 kg) + 12 push-ups + 8 box jumps + 12 dips + 10 med ball slams — 60 sec rest. Compare time to Week 5.</div><div class="circuit-item">Phase 2C begins Monday. Rest, recover, and arrive ready.</div></div>
+      <div class="circuit-block red"><div class="circuit-title">Circuit Re-test vs. Week 5 Baseline</div><div class="circuit-item">5 rounds: 8 pull-ups (BW+10 kg) + 12 push-ups + 8 box jumps + 12 dips + 10 med ball slams — 60 sec rest. Compare time to Week 5.</div><div class="circuit-item">Phase 2C begins Tuesday. Rest, recover, and arrive ready.</div></div>
     </div></div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">27 Sep 2026</div></div><div class="day-badge badge-recovery">Zone 2 + Phase 2C Briefing</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">60-min Zone 2. Read and memorise Phase 2C programming tonight. Phase 2C starts Monday 28 Sep.</div></div></div></div>
+    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">27 Sep 2026</div></div><div class="day-badge badge-lower">Pull / Legs II — Light</div></div><div class="day-body">
+      <table class="ex-table">
+        <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+        <tr><td><div class="ex-name">Lat Pulldown</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">Light</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Goblet Squat</div></td><td class="ex-sets">2 × 10</td><td class="ex-load">Light</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Leg Curl</div></td><td class="ex-sets">2 × 15</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
+        <tr><td><div class="ex-name">Curls</div></td><td class="ex-sets">2 × 12</td><td class="ex-load">Light</td><td class="ex-rest">90 sec</td></tr>
+        <tr><td><div class="ex-name">Ab Rollout</div></td><td class="ex-sets">3 × 10</td><td class="ex-load">BW</td><td class="ex-rest">60 sec</td></tr>
+      </table>
+      <div class="circuit-block green-border"><div class="circuit-title">Phase 2C Briefing</div><div class="circuit-item">Read and memorise Phase 2C programming tonight. Phase 2C starts Tuesday 29 Sep.</div></div>
+    </div></div>
   </div>
 </div>
 
@@ -1339,8 +1152,8 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 09 · Phase 2C Opens · 28 Sep – 4 Oct 2026</div>
     <div class="week-name">THE DARK KNIGHT CIRCUIT — <span style="color:var(--blue-bright)">BEGINS</span></div>
-    <div class="week-theme">Full-Body Density Circuits · Logan Hood Methodology · Batman Standard</div>
-    <div class="week-focus"><strong>Phase 2C is the culmination of the entire 23-week program.</strong> The PPL structure of Phase 2A and the power development of Phase 2B now combine into full-body density circuits — Logan Hood's methodology for building the functional, lean, powerful physique that Christian Bale displayed in The Dark Knight. Circuits run on Tuesday, Thursday, and Saturday. Wednesday remains a dedicated pull session. Volume is controlled. Intensity is absolute.</div>
+    <div class="week-theme">Tue/Wed Density Circuits · Thu Cardio · Sat Batman Circuit Signature · Sun Pull (light)</div>
+    <div class="week-focus"><strong>Phase 2C is the culmination of the entire 23-week program.</strong> The PPL structure of Phase 2A and the power development of Phase 2B now combine into full-body density circuits — Logan Hood's methodology for building the functional, lean, powerful physique that Christian Bale displayed in The Dark Knight. Tuesday and Wednesday carry the density circuits, Thursday stays pure cardio, Saturday is the signature Batman Circuit, and Sunday is a lighter accessory pull session.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,400 kcal (slight reduction — density work is metabolically demanding)</span></div>
       <div class="macro-chip"><strong>Protein:</strong> <span>205g</span></div>
@@ -1348,7 +1161,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">28 Sep 2026</div></div><div class="day-badge badge-recovery">Recovery + Mobility</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. 20-min mobility: shoulder prep, hip flexors, thoracic spine — you need full mobility for the circuits this week.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">28 Sep 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Phase 2C Eve</h4><p>Full rest before the density circuit block begins. This phase demands full mobility — hips, shoulders, thoracic spine.</p></div></div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">29 Sep 2026</div></div><div class="day-badge badge-combat">Batman Density Circuit A — Upper/Full Body</div></div>
@@ -1373,22 +1186,7 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">30 Sep 2026</div></div><div class="day-badge badge-upper">Pull — Dedicated Back Session (maintained)</div></div>
-      <div class="day-body">
-        <div class="day-desc">Wednesday remains a dedicated pull session — the V-taper architecture must be maintained and grown through Phase 2C. Weighted pull-ups are the non-negotiable anchor.</div>
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+22.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">92.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Pulldown</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name"><span class="ss">A</span>Rear Delt Fly + Face Pull</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Bicep Curl (various)</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">1 Oct 2026</div></div><div class="day-badge badge-combat">Batman Density Circuit B — Lower/Full Body</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">30 Sep 2026</div></div><div class="day-badge badge-combat">Batman Density Circuit B — Lower/Full Body</div></div>
       <div class="day-body">
         <div class="circuit-block gold">
           <div class="circuit-title">Strength Foundation</div>
@@ -1405,6 +1203,13 @@ body {
           <div class="circuit-title">Finisher</div>
           <div class="circuit-item">6 × 30 sec sprint (16 km/h) → 30 sec rest</div>
         </div>
+      </div>
+    </div>
+
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">1 Oct 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body">
+        <div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">45-min Zone 2. No lifting. The density circuits are a different stimulus — recovery between sessions is critical.</div></div>
       </div>
     </div>
 
@@ -1433,7 +1238,21 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">4 Oct 2026</div></div><div class="day-badge badge-recovery">Zone 2</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">65-min Zone 2. Fasted. Body fat should still be holding ≤13%. The metabolic demand of the circuits will keep fat at bay.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">4 Oct 2026</div></div><div class="day-badge badge-upper">Pull — Dedicated Back Session (maintained)</div></div>
+      <div class="day-body">
+        <div class="day-desc">Sunday remains a dedicated pull session — the V-taper architecture must be maintained and grown through Phase 2C. Weighted pull-ups are the non-negotiable anchor.</div>
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+22.5 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">4 × 6</td><td class="ex-load">92.5 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Straight-Arm Pulldown</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name"><span class="ss">A</span>Rear Delt Fly + Face Pull</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+          <tr><td><div class="ex-name">Bicep Curl (various)</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
+        </table>
+        <div class="circuit-block green-border"><div class="circuit-title">Post-Workout</div><div class="circuit-item">20-min Zone 2 walk. Fasted. Body fat should still be holding ≤13%.</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1441,14 +1260,14 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 10 · Phase 2C · 5 Oct – 11 Oct 2026</div>
     <div class="week-name">CIRCUIT ESCALATION — <span style="color:var(--blue-bright)">ADD ROUNDS</span></div>
-    <div class="week-theme">AMRAP time increases to 22 minutes · Batman Circuit 28 minutes · Load progresses</div>
+    <div class="week-theme">Tue/Wed Density Circuits 22 min · Thu Cardio · Sat Batman Circuit 28 min · Sun Pull</div>
     <div class="week-focus">Density block time increases from 20 to 22 minutes. The Batman Circuit extends to 28 minutes. <strong>Circuit loads increase: pull-ups to BW+15 kg in circuits, power cleans to 67.5 kg, box jumps to 75 cm.</strong> Strength anchors maintain Week 9 loads. This week separates those who've been training from those who've been preparing.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,400 kcal</span></div><div class="macro-chip"><strong>Protein:</strong> <span>205g — protect the muscle while circuits run hot</span></div>
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">5 Oct 2026</div></div><div class="day-badge badge-recovery">Recovery</div></div><div class="day-body"><div class="day-desc">40-min Zone 2. Thorough mobility work — hip flexors especially. The circuit volume is peaking.</div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">5 Oct 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="day-desc">Complete rest. Circuit volume is peaking — recovery matters more than ever.</div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">6 Oct 2026</div></div><div class="day-badge badge-combat">Batman Density Circuit A — 22 Minutes</div></div>
@@ -1463,19 +1282,7 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">7 Oct 2026</div></div><div class="day-badge badge-upper">Pull — Load Increase</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+25 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">95 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Straight-Arm Pulldown + Rear Delt + Curl</div></td><td class="ex-sets">4 × 15/15/12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">8 Oct 2026</div></div><div class="day-badge badge-combat">Batman Density Circuit B — 22 Minutes</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">7 Oct 2026</div></div><div class="day-badge badge-combat">Batman Density Circuit B — 22 Minutes</div></div>
       <div class="day-body">
         <div class="circuit-block gold"><div class="circuit-title">Strength Anchors</div><div class="circuit-item">Back Squat: 4 × 4 @ 107.5 kg · Deadlift: 3 × 3 @ 127.5 kg</div></div>
         <div class="circuit-block red"><div class="circuit-title">Density Block 2 — 22 Minutes AMRAP</div>
@@ -1483,6 +1290,11 @@ body {
         </div>
         <div class="circuit-block blue"><div class="circuit-title">Sprint Finisher</div><div class="circuit-item">8 × 30 sec sprint → 30 sec rest</div></div>
       </div>
+    </div>
+
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">8 Oct 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body"><div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">45-min Zone 2. No lifting between density circuits.</div></div></div>
     </div>
 
     <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">9 Oct 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Two Weeks Left</h4><p>Week 10 of 12. Everything you've built in 21 weeks is showing. The Batman circuit is getting faster. The body is lighter, stronger, and more explosive simultaneously.</p></div><div class="rest-item"><h4>Saturday</h4><p>The Batman Circuit: 28 minutes. New territory. Plan for it. The Dark Knight doesn't improvise — he executes.</p></div></div></div></div>
@@ -1498,7 +1310,18 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">11 Oct 2026</div></div><div class="day-badge badge-recovery">Zone 2</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">70-min Zone 2. Progress photos. Two weeks remain. The finish line is in sight — hold every standard.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">11 Oct 2026</div></div><div class="day-badge badge-upper">Pull — Load Increase</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Weighted Pull-Up</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+25 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Pendlay Row</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">95 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Straight-Arm Pulldown + Rear Delt + Curl</div></td><td class="ex-sets">4 × 15/15/12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+        </table>
+        <div class="circuit-block green-border"><div class="circuit-title">Post-Workout</div><div class="circuit-item">70-min Zone 2 walk. Progress photos. Two weeks remain — hold every standard.</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1506,7 +1329,7 @@ body {
   <div class="week-hdr">
     <div class="week-num">Week 11 · Phase 2C · 12 Oct – 18 Oct 2026</div>
     <div class="week-name">THE FINAL PUSH — <span style="color:var(--blue-bright)">ONE WEEK FROM THE STANDARD</span></div>
-    <div class="week-theme">Peak circuit loads · 25-minute density blocks · Batman Circuit 30 minutes</div>
+    <div class="week-theme">Tue/Wed Density Circuits 25 min (Peak) · Thu Cardio · Sat Batman Circuit 30 min · Sun Pull</div>
     <div class="week-focus">The penultimate week. <strong>Density blocks hit 25 minutes — the longest and hardest of the program.</strong> Batman Circuit runs 30 minutes. Sprint finisher: 10 rounds. <strong>This is the last week of full peak intensity before the final assessment week.</strong> Strength anchors hold Week 10 loads. The Dark Knight standard is one week away. Do not leave anything in reserve.</div>
     <div class="week-macros">
       <div class="macro-chip"><strong>Training Days:</strong> <span>~2,400 kcal</span></div>
@@ -1514,7 +1337,7 @@ body {
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">12 Oct 2026</div></div><div class="day-badge badge-recovery">Recovery + Mental Prep</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. This week demands everything you have. Use today to prepare mentally. Visualise each session. Plan each load.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">12 Oct 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Mental Prep</h4><p>This week demands everything you have. Use today to prepare mentally. Visualise each session. Plan each load.</p></div></div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">13 Oct 2026</div></div><div class="day-badge badge-combat">Density Circuit A — 25 Minutes Peak</div></div>
@@ -1529,20 +1352,7 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">14 Oct 2026</div></div><div class="day-badge badge-upper">Pull — Peak Load Session</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up — Program Peak</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+25 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Pendlay Row — Program Peak</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">97.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Single-Arm DB Row</div></td><td class="ex-sets">3 × 10/side</td><td class="ex-load">Heavy</td><td class="ex-rest">2 min</td></tr>
-          <tr><td><div class="ex-name">Rear Delt + Face Pull + Curl</div></td><td class="ex-sets">4 × 15/15/12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">15 Oct 2026</div></div><div class="day-badge badge-combat">Density Circuit B — 25 Minutes Peak + Heavy Squat/DL</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">14 Oct 2026</div></div><div class="day-badge badge-combat">Density Circuit B — 25 Minutes Peak + Heavy Squat/DL</div></div>
       <div class="day-body">
         <div class="circuit-block gold"><div class="circuit-title">Strength Anchors — Program Peak Loads</div><div class="circuit-item">Back Squat: 4 × 3 @ 110 kg (91.6%) · Deadlift: 3 × 2 @ 132.5 kg (94.6%)</div></div>
         <div class="circuit-block red"><div class="circuit-title">Density Block 2 — 25 Minutes AMRAP</div>
@@ -1553,7 +1363,12 @@ body {
       </div>
     </div>
 
-    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">16 Oct 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>One Week Left</h4><p>Week 12 is the final week. Saturday of next week is the last Batman Circuit. Sunday is the assessment. You are 23 weeks into the most demanding program you have ever done.</p></div><div class="rest-item"><h4>Rest Now</h4><p>9 hours. Cold shower. Foam roll. Nutrition perfect. The final week begins Monday. Arrive there completely recovered and ready to finish what you started.</p></div></div></div></div>
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">15 Oct 2026</div></div><div class="day-badge badge-cardio">Cardio Only</div></div>
+      <div class="day-body"><div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">45-min Zone 2. Recovery between peak density circuits and Saturday's Batman Circuit.</div></div></div>
+    </div>
+
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">16 Oct 2026</div></div><div class="day-badge badge-rest">Full Rest</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>One Week Left</h4><p>Week 12 is the final week. Saturday of next week is the last Batman Circuit. Sunday is the assessment. You are 23 weeks into the most demanding program you have ever done.</p></div><div class="rest-item"><h4>Rest Now</h4><p>9 hours. Cold shower. Foam roll. Nutrition perfect. The final week begins Tuesday. Arrive there completely recovered and ready to finish what you started.</p></div></div></div></div>
 
     <div class="day-card" style="border-color: var(--gold-dim);">
       <div class="day-hdr" style="background: #0c0a04;"><div class="day-name-wrap"><div class="day-name gold">SATURDAY</div><div class="day-date">17 Oct 2026</div></div><div class="day-badge badge-combat">THE BATMAN CIRCUIT — 30 Minutes</div></div>
@@ -1567,7 +1382,19 @@ body {
       </div>
     </div>
 
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">SUNDAY</div><div class="day-date">18 Oct 2026</div></div><div class="day-badge badge-recovery">Zone 2 + Final Prep</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">70-min Zone 2. Fasted. This is the last Sunday of the program. Week 12 starts tomorrow. The final week of the entire 23-week journey begins Monday 19 October.</div></div></div></div>
+    <div class="day-card gold-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">SUNDAY</div><div class="day-date">18 Oct 2026</div></div><div class="day-badge badge-upper">Pull — Peak Load Session</div></div>
+      <div class="day-body">
+        <table class="ex-table">
+          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
+          <tr><td><div class="ex-name">Weighted Pull-Up — Program Peak</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+25 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Pendlay Row — Program Peak</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">97.5 kg</td><td class="ex-rest">3 min</td></tr>
+          <tr><td><div class="ex-name">Single-Arm DB Row</div></td><td class="ex-sets">3 × 10/side</td><td class="ex-load">Heavy</td><td class="ex-rest">2 min</td></tr>
+          <tr><td><div class="ex-name">Rear Delt + Face Pull + Curl</div></td><td class="ex-sets">4 × 15/15/12</td><td class="ex-load">Progressive</td><td class="ex-rest">90 sec</td></tr>
+        </table>
+        <div class="circuit-block green-border"><div class="circuit-title">Final Prep</div><div class="circuit-item">70-min Zone 2 walk. Fasted. The last Sunday before Week 12 — the final week of the entire 23-week journey begins Tuesday 20 October.</div></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1577,14 +1404,14 @@ body {
     <div class="week-num">Week 12 · Phase 2C Final · 19 Oct – 25 Oct 2026</div>
     <div class="week-name">THE DARK KNIGHT — <span style="color:var(--gold)">REVEALED</span></div>
     <div class="week-theme">Final Training Week · Peak Assessment · The Standard Achieved</div>
-    <div class="week-focus"><strong>This is the final week of the entire 23-week Forge the Machine program.</strong> Tuesday and Thursday run the last density circuits — maintained loads, no increases. <strong>Saturday is the Final Batman Circuit — the signature session of the entire program, run one last time at full peak load.</strong> Sunday 25 October is your final assessment. The Dark Knight Standard. Log everything. Measure everything. Photograph everything. You earned it.</div>
+    <div class="week-focus"><strong>This is the final week of the entire 23-week Forge the Machine program.</strong> Tuesday and Wednesday run the last density circuits — maintained loads, no increases. <strong>Saturday is the Final Batman Circuit — the signature session of the entire program, run one last time at full peak load.</strong> Sunday 25 October is your final assessment. The Dark Knight Standard. Log everything. Measure everything. Photograph everything. You earned it.</div>
     <div class="week-macros">
       <div class="macro-chip" style="border-color:var(--gold-dim);"><strong>All Week:</strong> <span>~2,350 kcal — taper slightly</span></div>
       <div class="macro-chip"><strong>Protein:</strong> <span>210g — maintained to the end</span></div>
     </div>
   </div>
   <div class="days-wrap">
-    <div class="day-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name active">MONDAY</div><div class="day-date">19 Oct 2026</div></div><div class="day-badge badge-recovery">Final Recovery Day</div></div><div class="day-body"><div class="circuit-block green-border"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. This is your last Monday of the program. Every session this week is your last of its kind. Make them count.</div></div></div></div>
+    <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">MONDAY</div><div class="day-date">19 Oct 2026</div></div><div class="day-badge badge-rest">Final Full Rest Day</div></div><div class="day-body"><div class="day-desc">This is your last Monday rest day of the program. Every session this week is your last of its kind. Make them count.</div></div></div>
 
     <div class="day-card gold-border">
       <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">TUESDAY</div><div class="day-date">20 Oct 2026</div></div><div class="day-badge badge-combat">Final Density Circuit A</div></div>
@@ -1599,20 +1426,7 @@ body {
     </div>
 
     <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">21 Oct 2026</div></div><div class="day-badge badge-upper">Final Pull Session — Program Pull-Up Peak</div></div>
-      <div class="day-body">
-        <table class="ex-table">
-          <tr><th>Exercise</th><th>Sets × Reps</th><th>Load</th><th>Rest</th></tr>
-          <tr><td><div class="ex-name">Weighted Pull-Up — Final Session</div><div class="ex-note">Every set of every session of this program was building to this</div></td><td class="ex-sets">6 × 5</td><td class="ex-load">BW+25 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Pendlay Row — Final Heavy Row</div></td><td class="ex-sets">4 × 5</td><td class="ex-load">97.5 kg</td><td class="ex-rest">3 min</td></tr>
-          <tr><td><div class="ex-name">Rear Delt + Face Pull + Straight-Arm PD</div></td><td class="ex-sets">4 × 15</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-          <tr><td><div class="ex-name">Bicep Curl — last set of the program</div></td><td class="ex-sets">3 × 12</td><td class="ex-load">Moderate</td><td class="ex-rest">90 sec</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="day-card gold-border">
-      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">THURSDAY</div><div class="day-date">22 Oct 2026</div></div><div class="day-badge badge-combat">Final Density Circuit B + Last Squat / DL</div></div>
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name gold">WEDNESDAY</div><div class="day-date">21 Oct 2026</div></div><div class="day-badge badge-combat">Final Density Circuit B + Last Squat / DL</div></div>
       <div class="day-body">
         <div class="circuit-block gold"><div class="circuit-title">Final Strength Anchors — The Last Heavy Barbell Work</div><div class="circuit-item">Back Squat: 4 × 3 @ 110 kg — the final squat session of 23 weeks. Honour it.</div><div class="circuit-item">Deadlift: 3 × 2 @ 132.5 kg — the last deadlift. Pull it like the whole program depends on it.</div></div>
         <div class="circuit-block red"><div class="circuit-title">Final Density Block 2 — 25 Minutes</div>
@@ -1621,6 +1435,11 @@ body {
         </div>
         <div class="circuit-block blue"><div class="circuit-title">Final Sprint Finisher</div><div class="circuit-item">8 × 30 sec sprint → 30 sec rest</div></div>
       </div>
+    </div>
+
+    <div class="day-card blue-border">
+      <div class="day-hdr"><div class="day-name-wrap"><div class="day-name blue">THURSDAY</div><div class="day-date">22 Oct 2026</div></div><div class="day-badge badge-cardio">Final Cardio Day</div></div>
+      <div class="day-body"><div class="circuit-block blue"><div class="circuit-title">Protocol</div><div class="circuit-item">40-min Zone 2. The last pure cardio day of the program. Keep it controlled before Saturday's final Batman Circuit.</div></div></div>
     </div>
 
     <div class="day-card rest-card"><div class="day-hdr"><div class="day-name-wrap"><div class="day-name rest">FRIDAY</div><div class="day-date">23 Oct 2026</div></div><div class="day-badge badge-rest">Full Rest — Penultimate Day</div></div><div class="day-body"><div class="rest-grid-inner"><div class="rest-item"><h4>Tomorrow</h4><p>Saturday 24 October: The Final Batman Circuit. The last training session of the 23-week program. Prepare completely. Sleep 9 hours tonight. Eat perfectly.</p></div><div class="rest-item"><h4>Sunday</h4><p>Sunday 25 October: Final Assessment. Progress photos. Measurements. The Dark Knight Standard revealed. Everything you've done since May is documented on Sunday morning.</p></div></div></div></div>
@@ -1670,6 +1489,7 @@ body {
 <!-- ══════════════════════════════════════════════════ COACH FINAL -->
 <div class="coach-final">
   <h2>Coach's Notes — The Dark Knight Standard</h2>
+  <p><strong>On the schedule:</strong> Tuesday, Wednesday, Saturday, and Sunday carry the training load, with Monday and Friday as full rest. Thursday is reserved purely for cardio — zero lifting — every single week of the program, to protect recovery between the heavier lifting days while still developing the aerobic base that keeps body fat in check during the lean bulk.</p>
   <p><strong>On the Batman Physique:</strong> Logan Hood built Christian Bale for The Dark Knight using three principles: functional strength that translates to movement, explosive power that makes the body look athletic rather than static, and conditioning that keeps fat at bay without sacrificing muscle. Every element of Phase 2 is built on those three pillars.</p>
   <p><strong>On the transition from Phase 1:</strong> Phase 1 was subtraction — removing the fat. Phase 2 is addition and refinement — building the architectural mass of a V-taper, layering explosive power on top, and then revealing it all with density conditioning. The two phases are a complete system. Neither works without the other.</p>
   <p><strong>On weighted pull-ups:</strong> BW+10 kg to BW+25 kg over 12 weeks is not a small achievement. That is the single most visible indicator of the lat and bicep development that defines the Dark Knight silhouette. Protect those sets. Never compromise their form for the sake of load.</p>
